@@ -34,6 +34,8 @@ export const homeContent = {
   },
   services: {
     title: "What do you need help with in the UAE?",
+    /** Link under the four cards to the full list on the services page. */
+    moreLabel: "More services",
   },
   audience: {
     title: "Support for owners who cannot be in Dubai",

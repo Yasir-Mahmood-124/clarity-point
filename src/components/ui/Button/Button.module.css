@@ -29,45 +29,45 @@
 }
 
 .primary {
-  background: var(--color-blue);
-  color: var(--color-white);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .primary:hover {
-  background: var(--color-blue-deep);
-  color: var(--color-white);
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
 }
 
 .secondary {
   background: var(--color-surface-soft);
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .secondary:hover {
-  background: var(--color-ink);
-  color: var(--color-white);
+  background: var(--color-fill-strong);
+  color: var(--color-on-fill-strong);
 }
 
 /* Secondary button placed on a tinted panel */
 .secondaryOnTint {
-  background: var(--color-white);
-  color: var(--color-ink);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
 }
 
 .secondaryOnTint:hover {
-  background: var(--color-ink);
-  color: var(--color-white);
+  background: var(--color-fill-strong);
+  color: var(--color-on-fill-strong);
 }
 
 /* Light button placed on a navy band */
 .light {
-  background: var(--color-white);
-  color: var(--color-ink);
+  background: var(--color-inverse-control);
+  color: var(--color-on-inverse-control);
 }
 
 .light:hover {
-  background: var(--color-surface-soft);
-  color: var(--color-ink);
+  background: var(--color-inverse-control-hover);
+  color: var(--color-on-inverse-control);
 }
 
 .compact {

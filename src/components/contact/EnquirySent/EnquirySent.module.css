@@ -6,7 +6,7 @@
 .mark {
   display: block;
   margin-bottom: 1.625rem;
-  color: var(--color-blue);
+  color: var(--color-text-accent);
 }
 
 /* The line draws, the point pops, then the tick */

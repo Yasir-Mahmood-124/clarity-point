@@ -8,4 +8,6 @@ export const media = {
   /** Wide enough for the dock labels to show beside the dock. */
   dockLabels: "(min-width: 1240px)",
   reducedMotion: "(prefers-reduced-motion: reduce)",
+  /** The operating system's colour scheme, followed by the "System" theme. */
+  prefersDark: "(prefers-color-scheme: dark)",
 } as const;

@@ -25,6 +25,16 @@ export interface ExampleStage {
 }
 
 /** The fictional file shown on the home page and the How It Works page. */
+/** The colour theme control in the header */
+export const themeSwitcher = {
+  legend: "Theme",
+  options: {
+    light: "Light",
+    dark: "Dark",
+    system: "System",
+  },
+} as const;
+
 export const exampleFile = {
   label: "Fictional example",
   title: "Company application in Dubai",

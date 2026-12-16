@@ -1,13 +1,18 @@
 import { ArrowLink } from "@/components/ui/ArrowLink/ArrowLink";
+import { ButtonLink } from "@/components/ui/Button/Button";
 import { Container } from "@/components/ui/Container/Container";
 import { Photo } from "@/components/ui/Photo/Photo";
 import { Station } from "@/components/ui/Station/Station";
+import { routes } from "@/config/routes";
 import { homeContent } from "@/content/home";
 import { services } from "@/content/services";
 
 import styles from "./ServiceGrid.module.css";
 
-/** The four services as cards; each whole card links to its service page. */
+/**
+ * The four services as cards; each whole card links to its service page.
+ * "More services" leads to the full list on the services page.
+ */
 export function ServiceGrid() {
   return (
     <section className={styles.section}>
@@ -33,6 +38,9 @@ export function ServiceGrid() {
             </article>
           ))}
         </div>
+        <ButtonLink href={routes.services} variant="secondary" className={styles.more}>
+          {homeContent.services.moreLabel}
+        </ButtonLink>
       </Container>
     </section>
   );

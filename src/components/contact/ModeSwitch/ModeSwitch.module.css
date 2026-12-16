@@ -6,7 +6,7 @@
   padding: 0.3125rem;
   margin-top: 0.75rem;
   border-radius: var(--radius-pill);
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   box-shadow: inset 0 0 0 1.5px var(--color-border-field-strong);
 }
 
@@ -19,7 +19,7 @@
   inset-inline-start: 0.3125rem;
   width: calc(50% - 0.46875rem);
   border-radius: var(--radius-pill);
-  background: var(--color-ink);
+  background: var(--color-fill-strong);
   transition: inset-inline-start 0.32s var(--ease-standard);
 }
 
@@ -62,11 +62,11 @@
 
 .switch input:checked + span,
 .switch label:hover input:checked + span {
-  color: var(--color-white);
+  color: var(--color-on-fill-strong);
 }
 
 .switch label:has(:focus-visible) {
-  outline: 0.1875rem solid var(--color-blue);
+  outline: 0.1875rem solid var(--color-focus);
   outline-offset: 2px;
   border-radius: var(--radius-pill);
 }

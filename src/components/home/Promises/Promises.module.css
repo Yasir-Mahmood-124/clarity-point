@@ -22,20 +22,20 @@
 }
 
 .strong {
-  stroke: var(--color-blue);
+  stroke: var(--color-accent);
 }
 
 .soft {
-  stroke: var(--color-brand-light);
+  stroke: var(--color-illustration-soft);
 }
 
 .fill {
-  fill: var(--color-blue);
+  fill: var(--color-accent);
 }
 
 .open {
-  fill: var(--color-white);
-  stroke: var(--color-blue);
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
 }
 
 .title {

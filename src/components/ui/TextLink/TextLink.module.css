@@ -9,10 +9,10 @@
 }
 
 .onInverse {
-  color: var(--color-white);
+  color: var(--color-on-inverse);
   font-weight: var(--weight-medium);
 }
 
 .onInverse:hover {
-  color: var(--color-white);
+  color: var(--color-on-inverse);
 }

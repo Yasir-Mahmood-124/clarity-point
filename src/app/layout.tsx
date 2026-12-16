@@ -10,6 +10,8 @@ import { SiteHeader } from "@/components/layout/SiteHeader/SiteHeader";
 import { MAIN_CONTENT_ID, SkipLink } from "@/components/layout/SkipLink/SkipLink";
 import { siteConfig } from "@/config/site";
 import { cx } from "@/lib/cx";
+import { SERVER_THEME, THEME_ATTRIBUTE, themeInitScript } from "@/lib/theme";
+import { browserThemeColor } from "@/styles/browser-theme";
 
 import "@/styles/tokens.css";
 import "@/styles/base.css";
@@ -53,11 +55,25 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  // Light by default whatever the device uses; the visitor can switch in the
+  // header. "only" also stops browsers from auto-darkening the page.
+  colorScheme: "only light",
+  // Updated by the theme script when another theme is applied
+  themeColor: browserThemeColor[SERVER_THEME],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cx(figtree.variable, jakarta.variable, plexArabic.variable)}>
+    <html
+      lang="en"
+      className={cx(figtree.variable, jakarta.variable, plexArabic.variable)}
+      {...{ [THEME_ATTRIBUTE]: SERVER_THEME }}
+      // The head script sets the saved theme before React hydrates
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <HelpProvider>
           <SkipLink />

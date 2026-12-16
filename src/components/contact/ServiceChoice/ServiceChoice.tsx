@@ -1,24 +1,25 @@
+import { CategoryIcon } from "@/components/ui/CategoryIcon/CategoryIcon";
 import { Photo } from "@/components/ui/Photo/Photo";
 import type { EnquiryService } from "@/config/routes";
-import type { PhotoKey } from "@/content/images";
+import type { ServiceOption } from "@/content/contact";
 import { cx } from "@/lib/cx";
 
 import styles from "./ServiceChoice.module.css";
 
 interface ServiceChoiceProps {
-  options: ReadonlyArray<{ id: EnquiryService; label: string; thumbnail?: PhotoKey }>;
+  options: readonly ServiceOption[];
   value: EnquiryService | "";
   onChange: (service: EnquiryService) => void;
   invalid?: boolean;
   describedBy?: string;
 }
 
-/** The services as large radio cards with a thumbnail. */
+/** The services as large radio cards with a thumbnail or an icon tile. */
 export function ServiceChoice({ options, value, onChange, invalid, describedBy }: ServiceChoiceProps) {
   return (
     <div className={cx(styles.grid, invalid && styles.invalid)}>
       {options.map((option) => (
-        <label key={option.id} className={cx(styles.option, !option.thumbnail && styles.wide)}>
+        <label key={option.id} className={cx(styles.option, !option.thumbnail && !option.icon && styles.wide)}>
           <input
             type="radio"
             name="service"
@@ -36,6 +37,11 @@ export function ServiceChoice({ options, value, onChange, invalid, describedBy }
               decorative
               as="span"
             />
+          )}
+          {option.icon && (
+            <span className={styles.iconTile}>
+              <CategoryIcon name={option.icon} />
+            </span>
           )}
           <b className={styles.name}>{option.label}</b>
           <i className={styles.check} aria-hidden="true" />

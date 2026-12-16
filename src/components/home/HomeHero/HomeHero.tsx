@@ -30,6 +30,7 @@ export function HomeHero() {
           </ButtonGroup>
           <Note />
           <div className={styles.trust}>
+            <span>{siteConfig.yearsOfExperience} years of industry experience</span>
             <span>Dubai trade licence {siteConfig.licence.tradeLicence}</span>
             <TextLink href={siteConfig.licence.verifyUrl}>{verifyLicenceLabel}</TextLink>
           </div>

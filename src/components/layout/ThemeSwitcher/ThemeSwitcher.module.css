@@ -1,0 +1,94 @@
+/* A segmented control: the chosen theme sits on a raised pill */
+.switcher {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.125rem;
+  padding: 0.1875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-tint);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+.option:hover {
+  color: var(--color-text);
+}
+
+.option:has(:checked) {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-raised);
+}
+
+.option:has(:focus-visible) {
+  outline: 0.1875rem solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* The real radio covers the whole option, so the full area is clickable */
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* Desktop navigation bar: icons only */
+.compact .options {
+  display: inline-grid;
+}
+
+.compact .option {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* Mobile menu: a caption above a full-width control with labels */
+.full {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.legend {
+  /* Floated, the legend becomes an ordinary grid item above the options */
+  float: inline-start;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+}
+
+.full .option {
+  min-height: 2.75rem;
+  font-size: 0.96875rem;
+}

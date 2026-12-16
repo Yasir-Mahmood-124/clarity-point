@@ -1,0 +1,78 @@
+.marquee {
+  --marquee-gap: 1.25rem;
+  --marquee-fade: 6rem;
+
+  position: relative;
+}
+
+/* Soft edges: the mask only needs an opaque colour, any token will do */
+.viewport {
+  overflow: hidden;
+  /* Room for items that lift on hover */
+  padding-block: 0.375rem;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    var(--color-text) var(--marquee-fade),
+    var(--color-text) calc(100% - var(--marquee-fade)),
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+/* Each group ends with one gap, so moving by half the track is seamless */
+.group {
+  display: flex;
+  gap: var(--marquee-gap);
+  padding-inline-end: var(--marquee-gap);
+}
+
+.marquee:hover .track,
+.marquee:focus-within .track {
+  animation-play-state: paused;
+}
+
+/* Left to right: start one group to the left, end where it began */
+@keyframes marquee {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 699px) {
+  .marquee {
+    --marquee-gap: 0.75rem;
+    --marquee-fade: 2.5rem;
+  }
+}
+
+/* Reduced motion: no movement, one copy, wrapped and centred */
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    mask-image: none;
+  }
+
+  .track {
+    width: auto;
+    animation: none;
+  }
+
+  .group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline-end: 0;
+  }
+
+  .copy {
+    display: none;
+  }
+}

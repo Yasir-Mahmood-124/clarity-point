@@ -1,0 +1,46 @@
+.all {
+  margin-top: 1rem;
+}
+
+.all:hover {
+  --arrow-width: 2.625rem;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+  padding: 2.25rem 2.5rem;
+  border-radius: var(--radius-pin-lg);
+  background: var(--color-surface-tint);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: var(--color-surface-raised);
+  color: var(--color-text-accent);
+}
+
+.icon svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+@media (max-width: 699px) {
+  .card {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.5rem 1.375rem;
+    border-radius: var(--radius-pin-sm);
+  }
+
+  .icon {
+    width: 2.875rem;
+    height: 2.875rem;
+  }
+}

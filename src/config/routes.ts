@@ -12,10 +12,14 @@ export const routes = {
   terms: "/terms",
   disclaimer: "/disclaimer",
   homeFaqs: "/#faqs",
+  allServices: "/services#all-services",
 } as const;
 
+/** Services with their own detailed page. */
 export type ServiceId = "company" | "property" | "residency" | "individual";
-export type EnquiryService = ServiceId | "unsure";
+/** Services offered without a page of their own (see content/catalogue.ts). */
+export type AdditionalServiceId = "health" | "banking" | "automobile" | "trademark";
+export type EnquiryService = ServiceId | AdditionalServiceId | "unsure";
 export type EnquiryMode = "consult" | "quote";
 
 export const mainNav = [

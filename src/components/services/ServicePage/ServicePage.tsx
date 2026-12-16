@@ -11,9 +11,11 @@ import { FaqSection } from "@/components/sections/FaqSection/FaqSection";
 import { ButtonGroup } from "@/components/ui/ButtonGroup/ButtonGroup";
 import { PointsList } from "@/components/ui/PointsList/PointsList";
 import { routes } from "@/config/routes";
+import { categoryForService } from "@/content/catalogue";
 import type { Service } from "@/content/services";
 import { heroCtaMarker } from "@/lib/file-route/markers";
 
+import { CategoryServices } from "../CategoryServices/CategoryServices";
 import { OtherServices } from "../OtherServices/OtherServices";
 import { RowsList } from "../RowsList/RowsList";
 import { ServiceDocsSection } from "../ServiceDocsSection/ServiceDocsSection";
@@ -32,6 +34,7 @@ export function serviceMetadata(service: Service): Metadata {
 export function ServicePage({ service }: { service: Service }) {
   const { page } = service;
   const ctas = [page.primaryCta, page.secondaryCta];
+  const category = categoryForService(service.id);
 
   return (
     <FileRoute variant="page">
@@ -58,6 +61,8 @@ export function ServicePage({ service }: { service: Service }) {
           <PointsList items={page.whatWeDo} />
         </Panel>
       </PageSection>
+
+      {category && <CategoryServices category={category} />}
 
       <InverseBand align="start" aside={<h2>What you decide</h2>}>
         <p className={styles.decide}>{page.youDecide}</p>

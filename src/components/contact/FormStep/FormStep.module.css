@@ -20,7 +20,7 @@
 }
 
 .step::after {
-  background: var(--color-blue);
+  background: var(--color-accent);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.5s var(--ease-standard);
@@ -43,9 +43,9 @@
   width: 1.625rem;
   height: 1.625rem;
   border-radius: var(--radius-round);
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   border: 2px solid var(--color-border-field-strong);
-  color: var(--color-white);
+  color: var(--color-on-accent);
   transition:
     background-color var(--duration-base),
     border-color var(--duration-base),
@@ -53,13 +53,13 @@
 }
 
 .step:focus-within .dot {
-  border-color: var(--color-blue);
+  border-color: var(--color-accent);
   box-shadow: 0 0 0 0.375rem var(--color-focus-halo-soft);
 }
 
 .done .dot {
-  background: var(--color-blue);
-  border-color: var(--color-blue);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .error .dot {

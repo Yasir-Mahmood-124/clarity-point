@@ -1,0 +1,64 @@
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 13.5rem;
+  height: 7.5rem;
+  padding: 0 2.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pin-md);
+  background: var(--color-surface-raised);
+  transition:
+    border-color var(--duration-base),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.tile:hover {
+  border-color: var(--color-border-option-hover);
+  transform: translateY(-0.1875rem);
+}
+
+/* The logo's shape over a theme colour, so every mark matches both themes */
+.logo {
+  display: block;
+  width: var(--logo-width);
+  height: var(--logo-height);
+  background-color: var(--color-text-muted);
+  mask: var(--logo-src) center / contain no-repeat;
+  transition: background-color var(--duration-base);
+}
+
+.wordmark {
+  font: var(--weight-semibold) 1.375rem / 1.15 var(--font-heading);
+  letter-spacing: -0.015em;
+  color: var(--color-text-muted);
+  text-align: center;
+  white-space: nowrap;
+  transition: color var(--duration-base);
+}
+
+.tile:hover .logo {
+  background-color: var(--color-text-accent);
+}
+
+.tile:hover .wordmark {
+  color: var(--color-text-accent);
+}
+
+@media (max-width: 699px) {
+  .tile {
+    min-width: 10.5rem;
+    height: 6rem;
+    padding: 0 1.75rem;
+    border-radius: var(--radius-pin-sm);
+  }
+
+  .logo {
+    width: calc(var(--logo-width) * 0.82);
+    height: calc(var(--logo-height) * 0.82);
+  }
+
+  .wordmark {
+    font-size: 1.1875rem;
+  }
+}

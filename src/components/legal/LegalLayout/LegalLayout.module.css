@@ -34,17 +34,17 @@
 }
 
 .nav a:hover {
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .nav a[aria-current] {
-  color: var(--color-ink);
+  color: var(--color-text);
   font-weight: var(--weight-semibold);
 }
 
 .nav a[aria-current]::before {
-  background: var(--color-blue);
-  border-color: var(--color-blue);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .title {

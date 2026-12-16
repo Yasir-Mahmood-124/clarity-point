@@ -4,7 +4,7 @@ import { FileRoute } from "@/components/file-route/FileRoute";
 import { LeadHero } from "@/components/page/LeadHero/LeadHero";
 import { PageSection } from "@/components/page/PageSection/PageSection";
 import { ClosingSection } from "@/components/sections/ClosingSection/ClosingSection";
-import { ServiceOverviewCards } from "@/components/services/ServiceOverviewCards/ServiceOverviewCards";
+import { ServiceCatalogue } from "@/components/services/ServiceCatalogue/ServiceCatalogue";
 import { routes } from "@/config/routes";
 import { servicesPageContent as content } from "@/content/services-page";
 
@@ -18,8 +18,8 @@ export default function ServicesPage() {
   return (
     <FileRoute variant="page">
       <LeadHero title={content.hero.title} lead={content.hero.lead} />
-      <PageSection title={content.listTitle}>
-        <ServiceOverviewCards />
+      <PageSection id={content.catalogue.id} title={content.catalogue.title}>
+        <ServiceCatalogue lead={content.catalogue.lead} />
       </PageSection>
       <ClosingSection
         variant="page"

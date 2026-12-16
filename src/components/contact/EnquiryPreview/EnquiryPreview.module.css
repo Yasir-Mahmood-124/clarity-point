@@ -4,8 +4,8 @@
   flex-direction: column;
   padding: 1.625rem 1.625rem 0.75rem;
   border-radius: 1.5rem;
-  background: var(--color-white);
-  color: var(--color-ink);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
   box-shadow: var(--shadow-live-card);
 }
 
@@ -41,7 +41,7 @@
 
 .track u {
   width: calc((100% - 1.625rem) * var(--progress, 0));
-  background: var(--color-blue);
+  background: var(--color-accent);
   transition: width 0.5s var(--ease-standard);
 }
 
@@ -50,7 +50,7 @@
   width: 0.875rem;
   height: 0.875rem;
   border-radius: var(--radius-round);
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   border: 2px solid var(--color-border-field-strong);
   transition:
     background-color 0.2s 0.3s,
@@ -58,8 +58,8 @@
 }
 
 .track i.reached {
-  background: var(--color-blue);
-  border-color: var(--color-blue);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .mark {
@@ -67,7 +67,7 @@
   width: 2.375rem;
   height: auto;
   padding: 0 0 0 0.25rem;
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   filter: grayscale(1);
   opacity: 0.45;
   transition:
