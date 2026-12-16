@@ -66,6 +66,11 @@
   --arrow-width: 2.625rem;
 }
 
+/* Link to the full list on the services page */
+.more {
+  margin-top: 3.5rem;
+}
+
 @media (max-width: 1239px) {
   .grid {
     grid-template-columns: 1fr 1fr;
@@ -96,6 +101,10 @@
     grid-template-columns: 1fr;
     gap: 2.75rem;
     margin-top: 2rem;
+  }
+
+  .more {
+    margin-top: 2.75rem;
   }
 
   .card .photo {

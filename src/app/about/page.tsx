@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 
+import { CompanyOverview } from "@/components/about/CompanyOverview/CompanyOverview";
+import { ExperienceStat } from "@/components/about/ExperienceStat/ExperienceStat";
+import { FounderCard } from "@/components/about/FounderCard/FounderCard";
 import { LicenceDetails } from "@/components/about/LicenceDetails/LicenceDetails";
-import { TeamList } from "@/components/about/TeamList/TeamList";
+import { MissionStatement } from "@/components/about/MissionStatement/MissionStatement";
+import { ReasonsGrid } from "@/components/about/ReasonsGrid/ReasonsGrid";
 import { ValuesList } from "@/components/about/ValuesList/ValuesList";
 import { FileRoute } from "@/components/file-route/FileRoute";
 import { BigText } from "@/components/page/BigText/BigText";
@@ -11,6 +15,7 @@ import { PageHero } from "@/components/page/PageHero/PageHero";
 import { PageSection } from "@/components/page/PageSection/PageSection";
 import { Panel, PanelColumns } from "@/components/page/Panel/Panel";
 import { ClosingSection } from "@/components/sections/ClosingSection/ClosingSection";
+import { PartnersList } from "@/components/sections/PartnersList/PartnersList";
 import { buttonClassName } from "@/components/ui/Button/Button";
 import { Photo } from "@/components/ui/Photo/Photo";
 import { PointsList } from "@/components/ui/PointsList/PointsList";
@@ -18,6 +23,7 @@ import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import { aboutContent as content } from "@/content/about";
 import { primaryCtas, verifyLicenceLabel } from "@/content/common";
+import { partnersContent } from "@/content/partners";
 
 import styles from "./about.module.css";
 
@@ -32,8 +38,26 @@ export default function AboutPage() {
     <FileRoute variant="page">
       <PageHero title={content.hero.title} lead={content.hero.lead} image={content.hero.image} />
 
+      <PageSection
+        title={content.overview.title}
+        layout="split"
+        aside={
+          <ExperienceStat
+            value={content.overview.stat.value}
+            label={content.overview.stat.label}
+            tagline={content.overview.tagline}
+          />
+        }
+      >
+        <CompanyOverview text={content.overview.text} clientele={content.overview.clientele} />
+      </PageSection>
+
       <PageSection title={content.story.title} layout="split">
         <BigText>{content.story.text}</BigText>
+      </PageSection>
+
+      <PageSection title={content.mission.title}>
+        <MissionStatement text={content.mission.text} aim={content.mission.aim} />
       </PageSection>
 
       <PageSection title={content.scope.title}>
@@ -54,6 +78,10 @@ export default function AboutPage() {
         <ValuesList items={content.values.items} />
       </PageSection>
 
+      <PageSection title={content.reasons.title}>
+        <ReasonsGrid items={content.reasons.items} />
+      </PageSection>
+
       <InverseBand
         aside={
           <>
@@ -68,7 +96,11 @@ export default function AboutPage() {
       </InverseBand>
 
       <PageSection title={content.team.title} spacedTop>
-        <TeamList members={content.team.members} />
+        <FounderCard founder={content.team.founder} />
+      </PageSection>
+
+      <PageSection title={partnersContent.title}>
+        <PartnersList />
       </PageSection>
 
       <MediaSplit

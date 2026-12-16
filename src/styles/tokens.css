@@ -152,10 +152,8 @@
   --color-map-ground: #edf2f9;
   --color-map-block: #e0e8f3;
   --color-map-street: var(--palette-white);
-  --color-map-water: #c6ddf6;
   --color-map-road: #f6d9a0;
   --color-map-label: #50627b;
-  --color-map-label-water: #2f6cb5;
 
   /* Scrollbars */
   --color-scrollbar: #b4c2d4;
@@ -359,10 +357,8 @@
   --color-map-ground: #121d30;
   --color-map-block: #1a283e;
   --color-map-street: #22324b;
-  --color-map-water: #16355a;
   --color-map-road: #6a5a34;
   --color-map-label: #9cabc1;
-  --color-map-label-water: #7ab0ea;
 
   --color-scrollbar: #3a4a64;
   --color-scrollbar-hover: #586c8b;

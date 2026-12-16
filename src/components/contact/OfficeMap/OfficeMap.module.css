@@ -33,10 +33,6 @@
   stroke: var(--color-map-street);
 }
 
-.water {
-  stroke: var(--color-map-water);
-}
-
 .mainRoad {
   stroke: var(--color-map-road);
 }
@@ -47,25 +43,9 @@
   animation: way 1.4s 0.5s var(--ease-standard) both;
 }
 
-.station {
-  fill: var(--color-surface-raised);
-  stroke: var(--color-accent);
-}
-
 .art text {
   font: var(--weight-semibold) 0.9375rem / 1 var(--font-body);
   fill: var(--color-map-label);
-}
-
-.art .waterLabel {
-  fill: var(--color-map-label-water);
-  font-weight: var(--weight-medium);
-}
-
-.art .area {
-  font-size: 1.1875rem;
-  fill: var(--color-text);
-  font-family: var(--font-heading);
 }
 
 @keyframes way {
@@ -205,12 +185,6 @@
   padding-inline: 1.5rem;
 }
 
-@media (max-width: 1239px) {
-  .art .area.minor {
-    display: none;
-  }
-}
-
 @media (max-width: 1023px) {
   .map {
     --pin-x: 69%;
@@ -228,16 +202,8 @@
     border-radius: 2rem 2rem 2rem 0.5rem;
   }
 
-  .art .minor {
-    display: none;
-  }
-
   .art text {
     font-size: 1.15625rem;
-  }
-
-  .art .area {
-    font-size: 1.4375rem;
   }
 
   .pin {

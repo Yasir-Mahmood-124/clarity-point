@@ -46,6 +46,24 @@
   border-radius: 1.0625rem 1.0625rem 1.0625rem 0.25rem;
 }
 
+/* Stands in for a thumbnail on services without a photo */
+.iconTile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.875rem;
+  height: 3.875rem;
+  border-radius: 1.0625rem 1.0625rem 1.0625rem 0.25rem;
+  background: var(--color-surface-soft);
+  color: var(--color-text-accent);
+  transition: transform 0.5s var(--ease-out);
+}
+
+.iconTile svg {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
 .image {
   transition: transform 0.5s var(--ease-out);
 }
@@ -121,7 +139,8 @@
     padding-inline-end: 0.875rem;
   }
 
-  .option .thumb {
+  .option .thumb,
+  .iconTile {
     width: 3.375rem;
     height: 3.375rem;
   }
@@ -141,7 +160,8 @@
     min-height: 4.5rem;
   }
 
-  .option .thumb {
+  .option .thumb,
+  .iconTile {
     width: 3.375rem;
     height: 3.375rem;
     border-radius: 0.9375rem 0.9375rem 0.9375rem 0.25rem;

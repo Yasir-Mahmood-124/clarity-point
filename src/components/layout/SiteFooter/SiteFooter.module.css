@@ -77,6 +77,13 @@
   margin-bottom: 1.375rem;
 }
 
+.tagline {
+  font: var(--weight-semibold) 1.0625rem / 1.4 var(--font-heading);
+  letter-spacing: -0.005em;
+  color: var(--color-on-inverse);
+  margin-bottom: 0.5rem;
+}
+
 .about {
   max-width: 21em;
 }

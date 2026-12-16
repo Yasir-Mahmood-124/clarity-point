@@ -1,4 +1,5 @@
 import { contactHref, routes, type ServiceId } from "@/config/routes";
+import { additionalServices } from "@/content/catalogue";
 import type { PhotoKey } from "@/content/images";
 import type { FaqItem } from "@/content/faqs";
 
@@ -44,12 +45,6 @@ export interface Service {
     answer: string;
     linkLabel: string;
   };
-  /** Services page card */
-  overview: {
-    image: ImageRef;
-    bestFor: string;
-    youReceive: string;
-  };
   /** Small thumbnail used in "Other services" and the enquiry form */
   thumbnail: PhotoKey;
   page: {
@@ -87,11 +82,6 @@ export const services: Service[] = [
       question: "Is a licence renewal due, or an application stuck?",
       answer: "We review your file, list what is missing and follow up.",
       linkLabel: "See company support",
-    },
-    overview: {
-      image: { key: "calendarPages", position: "60% 60%" },
-      bestFor: "Licence renewals and stuck applications",
-      youReceive: "A written list of open items",
     },
     thumbnail: "handWritingPaper",
     page: {
@@ -159,11 +149,6 @@ export const services: Service[] = [
       answer: "We list the documents and check whether you need to attend.",
       linkLabel: "See property support",
     },
-    overview: {
-      image: { key: "villaGardenPool", position: "50% 55%" },
-      bestFor: "Handover notices and tenancy requests",
-      youReceive: "A document list and summary of replies",
-    },
     thumbnail: "villaPoolPalm",
     page: {
       metaTitle: "Dubai property paperwork for overseas owners",
@@ -227,11 +212,6 @@ export const services: Service[] = [
       question: "Are you applying or renewing from abroad?",
       answer: "We organise your papers and flag the steps that may need you in person.",
       linkLabel: "See residency support",
-    },
-    overview: {
-      image: { key: "travellerBySea", position: "50% 70%" },
-      bestFor: "Applications and renewals from abroad",
-      youReceive: "A checklist of what is ready and what is missing",
     },
     thumbnail: "womanSofaLaptop",
     page: {
@@ -297,11 +277,6 @@ export const services: Service[] = [
       answer: "Send the details and get the cost in writing.",
       linkLabel: "See document support",
     },
-    overview: {
-      image: { key: "notesWhiteLaptop", position: "60% 60%" },
-      bestFor: "Typing, formatting and translation",
-      youReceive: "A written quote and the agreed finished document",
-    },
     thumbnail: "notebookBesideLaptop",
     page: {
       metaTitle: "Document typing, formatting and translation coordination in Dubai",
@@ -365,4 +340,8 @@ export function otherServices(id: ServiceId): Service[] {
 }
 
 /** Labels used by the WhatsApp message builder, in the design's order. */
-export const whatsappServiceOptions = [...services.map((service) => service.name), "I am not sure yet"];
+export const whatsappServiceOptions = [
+  ...services.map((service) => service.name),
+  ...additionalServices.map((category) => category.name),
+  "I am not sure yet",
+];

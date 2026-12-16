@@ -46,7 +46,7 @@ ENQUIRY_WEBHOOK_URL=https://hooks.example.com/enquiry
 | `/services/residency-documents` | Residency Documents |
 | `/services/individual-documents` | Individual Documents |
 | `/how-it-works` | How It Works |
-| `/contact` | Contact and enquiry form (accepts `?mode=consult\|quote&service=company\|property\|residency\|individual\|unsure`) |
+| `/contact` | Contact and enquiry form (accepts `?mode=consult\|quote&service=company\|property\|residency\|individual\|health\|banking\|automobile\|trademark\|unsure`) |
 | `/privacy`, `/terms`, `/disclaimer` | Legal pages |
 | `/api/ask` | API used by the "Ask" assistant widget |
 
@@ -83,8 +83,11 @@ src/
 ## Editing content
 
 - Text is in `src/content/*.ts`. Change copy there, not in components.
+- **The client's company profile (`ClarityPoint Company Profile.pdf`) is the source of truth** for services, the company overview, mission, reasons to choose us, the founder and partnerships. Its text is used word for word.
+- The full service list is [`src/content/catalogue.ts`](src/content/catalogue.ts): 8 categories with the profile's items. Four map to detailed service pages; the other four (health & employment, banking, automobile, trademarks & IP) link to a prefilled quote request. Each category has its own photo. The catalogue feeds the Services page ("Choose the support you need", `/services#all-services`: one photo card per category, each an anchor such as `/services#banking`), the services page (Home links to it with a "More services" button), the category section on each service page, the enquiry form options, the WhatsApp service list, the footer and the Ask assistant.
+- About page profile copy is in `src/content/about.ts`; partnerships in `src/content/partners.ts` (shown on Home and About as a moving logo strip). Partner logos are the official files from each partner's website (`src/assets/images/partners/SOURCES.md`); Fujairah Free Zone and AMER show as text until official logo files are supplied.
 - Phone numbers, email, address, licence numbers and social links are in [`src/config/site.ts`](src/config/site.ts).
-- Images are declared in [`src/content/images.ts`](src/content/images.ts) and stored in `src/assets/images/`.
+- Images are declared in [`src/content/images.ts`](src/content/images.ts) and stored in `src/assets/images/`. Stock photos added later are listed with their source and licence in `src/assets/images/photos/CREDITS.md`.
 
 ## Backends
 
@@ -97,9 +100,9 @@ src/
 Search the code for `TODO(launch)`. Outstanding items:
 
 1. Set `ENQUIRY_WEBHOOK_URL` (form delivery) and `NEXT_PUBLIC_SITE_URL` (production domain).
-2. Replace placeholder phone, WhatsApp and email values in `src/config/site.ts`.
-3. Add the official licence verification URL and the social profile URLs.
-4. Confirm the office address.
+2. Add the official licence verification URL and the social profile URLs.
+
+Phone/WhatsApp (+971 50 786 4289), email and the office address (Office 1, Sheikh Rashid Building, Sheikh Zayed Road) come from the company profile.
 
 ## Deployment
 

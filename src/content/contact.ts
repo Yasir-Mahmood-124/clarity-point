@@ -1,6 +1,15 @@
 import type { EnquiryMode, EnquiryService } from "@/config/routes";
 import type { ImageRef } from "@/content/services";
+import { additionalServices, type CategoryIcon } from "@/content/catalogue";
 import type { PhotoKey } from "@/content/images";
+
+/** A choice in the enquiry form: a photo, an icon, or neither (full width). */
+export interface ServiceOption {
+  id: EnquiryService;
+  label: string;
+  thumbnail?: PhotoKey;
+  icon?: CategoryIcon;
+}
 
 export const contactContent = {
   meta: {
@@ -41,8 +50,14 @@ export const contactContent = {
       { id: "property", label: "Property", thumbnail: "villaPoolPalm" },
       { id: "residency", label: "Residency", thumbnail: "womanSofaLaptop" },
       { id: "individual", label: "Individual documents", thumbnail: "notebookBesideLaptop" },
+      // The profile's categories without a page of their own.
+      ...additionalServices.map((category) => ({
+        id: category.enquiryService,
+        label: category.shortName,
+        icon: category.icon,
+      })),
       { id: "unsure", label: "I am not sure yet" },
-    ] satisfies Array<{ id: EnquiryService; label: string; thumbnail?: PhotoKey }>,
+    ] satisfies ServiceOption[],
     about: { label: "What is open, and when is it due?", hint: "Please leave out ID numbers, documents and passwords" },
     documentTip:
       "What we need for a quote: type of document, original and required language, number of pages, deadline, and where the document will be used.",

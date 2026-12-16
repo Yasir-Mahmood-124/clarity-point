@@ -34,7 +34,17 @@ export const MAX_LENGTH: Record<Exclude<EnquiryField, "service" | "agree">, numb
   time: 120,
 };
 
-const SERVICES: readonly EnquiryService[] = ["company", "property", "residency", "individual", "unsure"];
+const SERVICES: readonly EnquiryService[] = [
+  "company",
+  "property",
+  "residency",
+  "individual",
+  "health",
+  "banking",
+  "automobile",
+  "trademark",
+  "unsure",
+];
 
 export const emptyEnquiry = (mode: EnquiryMode = "quote", service: EnquiryService | "" = ""): EnquiryValues => ({
   mode,

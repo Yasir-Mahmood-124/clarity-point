@@ -5,6 +5,7 @@ import { WhatsAppTrigger } from "@/components/help/WhatsAppTrigger";
 import { Container } from "@/components/ui/Container/Container";
 import { routes, legalNav } from "@/config/routes";
 import { siteConfig } from "@/config/site";
+import { additionalServices, categoryHref } from "@/content/catalogue";
 import { verifyLicenceLabel } from "@/content/common";
 import { brandImages } from "@/content/images";
 import { services } from "@/content/services";
@@ -19,7 +20,13 @@ const companyLinks = [
 ];
 
 const columns = [
-  { title: "Services", links: services.map((service) => ({ label: service.name, href: service.href })) },
+  {
+    title: "Services",
+    links: [
+      ...services.map((service) => ({ label: service.name, href: service.href })),
+      ...additionalServices.map((category) => ({ label: category.name, href: categoryHref(category) })),
+    ],
+  },
   { title: "Company", links: companyLinks },
   { title: "Legal", links: legalNav },
 ];
@@ -52,6 +59,7 @@ export function SiteFooter() {
         <div className={styles.columns}>
           <div>
             <Image className={styles.logo} src={brandImages.logoOnDark.src} alt={siteConfig.name} sizes="180px" />
+            <p className={styles.tagline}>{siteConfig.tagline}</p>
             <p className={styles.about}>{siteConfig.description}</p>
             <div className={styles.social}>
               {siteConfig.social.map((item) => (

@@ -1,0 +1,72 @@
+/* A tinted stage: text inset, the logo strip running edge to edge */
+.panel {
+  margin-top: 2.5rem;
+  padding: 3rem 0 2.75rem;
+  border-radius: var(--radius-band);
+  background: var(--color-surface-tint);
+}
+
+.lead,
+.more {
+  padding-inline: 3.25rem;
+}
+
+.lead {
+  max-width: 40rem;
+  font: var(--weight-semibold) 1.5rem / 1.4 var(--font-heading);
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+
+.marquee {
+  margin-top: 2.25rem;
+}
+
+.more {
+  margin-top: 1.5rem;
+  font-size: 1.0625rem;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 1023px) {
+  .panel {
+    border-radius: var(--radius-band-tablet);
+  }
+
+  .lead,
+  .more {
+    padding-inline: 2.25rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .panel {
+    margin-top: 1.75rem;
+    padding: 2rem 0 1.75rem;
+    border-radius: var(--radius-pin-md);
+  }
+
+  .lead,
+  .more {
+    padding-inline: 1.375rem;
+  }
+
+  .lead {
+    font-size: 1.1875rem;
+  }
+
+  .marquee {
+    margin-top: 1.5rem;
+  }
+
+  .more {
+    margin-top: 1.25rem;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    padding-inline: 2rem;
+  }
+}

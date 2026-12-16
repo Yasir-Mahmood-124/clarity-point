@@ -1,6 +1,7 @@
 /**
- * Business details used across the site. Values marked TODO are the design's
- * placeholders and must be replaced with real details before launch.
+ * Business details used across the site. Contact details, office, tagline
+ * and experience come from the client's company profile (the source of
+ * truth). Values marked TODO still need real details before launch.
  */
 
 export const siteConfig = {
@@ -9,6 +10,8 @@ export const siteConfig = {
   legalNameArabic: "كلاريتي بوينت لخدمات متابعة المعاملات ش.ذ.م.م",
   description:
     "Clarity Point is a document clearing company in Dubai that follows up on UAE paperwork for owners abroad.",
+  tagline: "Simplifying Business, Securing Success",
+  yearsOfExperience: 17,
 
   // TODO(launch): production origin, used for canonical URLs and Open Graph.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
@@ -20,20 +23,21 @@ export const siteConfig = {
     verifyUrl: "#",
   },
 
+  /** One mobile number serves calls and WhatsApp; one address serves all email. */
   contact: {
-    // TODO(launch): real phone numbers and email addresses.
-    phone: { display: "+971 4 000 0000", href: "tel:+97140000000" },
-    whatsapp: { display: "+971 50 000 0000", number: "971500000000" },
-    email: { display: "hello@claritypoint.ae", href: "mailto:hello@claritypoint.ae" },
-    privacyEmail: { display: "privacy@claritypoint.ae", href: "mailto:privacy@claritypoint.ae" },
+    phone: { display: "+971 50 786 4289", href: "tel:+971507864289" },
+    whatsapp: { display: "+971 50 786 4289", number: "971507864289" },
+    email: { display: "iemail786@icloud.com", href: "mailto:iemail786@icloud.com" },
+    privacyEmail: { display: "iemail786@icloud.com", href: "mailto:iemail786@icloud.com" },
   },
 
   office: {
-    area: "Business Bay, Dubai, UAE",
-    lines: ["Office 1204, Marasi Drive,", "Business Bay, Dubai, UAE"],
+    area: "Sheikh Zayed Road, Dubai, UAE",
+    lines: ["Office 1, Sheikh Rashid Building,", "Sheikh Zayed Road, Dubai, UAE"],
     copyText:
-      "Clarity Point Documents Clearing Services L.L.C., Office 1204, Marasi Drive, Business Bay, Dubai, UAE",
-    directionsUrl: "https://www.google.com/maps/search/?api=1&query=Marasi+Drive+Business+Bay+Dubai",
+      "Clarity Point Documents Clearing Services L.L.C., Office 1, Sheikh Rashid Building, Sheikh Zayed Road, Dubai, UAE",
+    directionsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Sheikh+Rashid+Building+Sheikh+Zayed+Road+Dubai",
   },
 
   hours: {
