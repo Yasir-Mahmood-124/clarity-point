@@ -1,0 +1,199 @@
+/* WhatsApp side of the help panel: build a first message, then hand over */
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.125rem 0.75rem 0.75rem 1.375rem;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend,
+.label {
+  display: block;
+  padding: 0;
+  font-weight: var(--weight-semibold);
+  margin-bottom: 0.5625rem;
+}
+
+.label {
+  margin-top: 0.9375rem;
+}
+
+.label small {
+  font-size: 0.9375rem;
+  font-weight: var(--weight-regular);
+  color: var(--color-text-muted);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4375rem 0.3125rem;
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option > span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.6875rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-tint);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-route);
+  font-size: 0.96875rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  transition:
+    background-color var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+.option:hover > span {
+  box-shadow: inset 0 0 0 1.5px var(--color-ink);
+}
+
+.option input:checked + span {
+  background: var(--color-ink);
+  color: var(--color-white);
+  box-shadow: none;
+}
+
+.option:focus-within:has(:focus-visible) {
+  outline: 0.1875rem solid var(--color-blue);
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
+}
+
+.field {
+  width: 100%;
+  height: 3.125rem;
+  padding: 0 1.125rem;
+  border: 0;
+  outline: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-tint);
+  box-shadow: inset 0 0 0 1.5px var(--color-border-field);
+  color: var(--color-ink);
+  font: var(--weight-regular) 1.0625rem / 1.3 var(--font-body);
+}
+
+.field:focus {
+  box-shadow: inset 0 0 0 0.15625rem var(--color-blue);
+  background: var(--color-white);
+}
+
+.field::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1;
+}
+
+.preview {
+  margin-top: 0.875rem;
+  padding: 0.6875rem 1.125rem 0.8125rem;
+  border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+  background: var(--color-whatsapp-surface);
+}
+
+.preview > span {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--color-whatsapp-ink);
+  margin-bottom: 0.1875rem;
+}
+
+.preview p {
+  overflow-wrap: anywhere;
+}
+
+.preview b {
+  font-weight: var(--weight-semibold);
+}
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3.375rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-whatsapp);
+  color: var(--color-white);
+  font: var(--weight-semibold) 1.0625rem / 1.2 var(--font-body);
+  cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+
+.cta:hover {
+  background: var(--color-whatsapp-hover);
+}
+
+.cta:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+/* After handing over to WhatsApp */
+.done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 1.75rem;
+}
+
+.doneMark {
+  display: block;
+  margin-bottom: 1.375rem;
+  color: var(--color-whatsapp);
+}
+
+.done h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.done p {
+  color: var(--color-text-muted);
+  margin: 0.625rem 0 1.375rem;
+}
+
+.done .doneActions {
+  margin: 0;
+}
+
+.back {
+  width: 100%;
+  justify-content: center;
+  min-height: 3.125rem;
+}
+
+@media (max-width: 359px) {
+  .body {
+    padding-inline: 1rem;
+  }
+
+  .option > span {
+    padding-inline: 0.75rem;
+  }
+}

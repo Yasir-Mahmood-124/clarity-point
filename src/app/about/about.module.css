@@ -1,0 +1,17 @@
+.scope {
+  margin-top: 2.75rem;
+}
+
+.verify {
+  margin-top: 1.875rem;
+}
+
+.officePhoto {
+  height: 25rem;
+}
+
+@media (max-width: 699px) {
+  .scope {
+    margin-top: 1.75rem;
+  }
+}

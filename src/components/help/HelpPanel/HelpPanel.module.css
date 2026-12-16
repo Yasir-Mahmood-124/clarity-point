@@ -1,0 +1,256 @@
+/* One panel, two channels: the AI assistant and WhatsApp */
+.panel {
+  position: fixed;
+  z-index: var(--z-panel);
+  bottom: 1.5rem;
+  inset-inline-end: calc(var(--dock-inset) + 4.375rem);
+  width: 25.25rem;
+  height: min(45rem, 100vh - 3rem);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-radius: 1.75rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+  font-size: 1.03125rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.875rem);
+  transition:
+    opacity var(--duration-fast),
+    transform 0.22s var(--ease-out),
+    visibility 0s 0.22s;
+}
+
+.open {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-fast),
+    transform 0.22s var(--ease-out);
+}
+
+.panel ::-webkit-scrollbar {
+  width: 0.625rem;
+}
+
+.panel ::-webkit-scrollbar-thumb {
+  border-width: 0.1875rem;
+  background-color: var(--color-scrollbar-panel);
+}
+
+.panel ::-webkit-scrollbar-thumb:hover {
+  border-width: 0.1875rem;
+  background-color: var(--color-border-control);
+}
+
+.head {
+  flex: none;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: 1.125rem 1rem 1rem 1.25rem;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 0.8125rem;
+}
+
+.avatar {
+  flex: none;
+  color: var(--color-blue);
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: var(--radius-round);
+  background: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarMark {
+  display: block;
+  width: 1.625rem;
+  height: auto;
+  margin-top: 1px;
+}
+
+.whoText {
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  font: var(--weight-semibold) 1.09375rem / 1.3 var(--font-heading);
+  letter-spacing: -0.01em;
+  word-spacing: 0.04em;
+}
+
+.subtitle {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 1.3125rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-on-inverse-muted);
+}
+
+.hours {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-round);
+  border: 2px solid var(--color-on-inverse-muted);
+}
+
+.hoursOpen {
+  background: var(--color-status-online);
+  border-color: var(--color-status-online);
+}
+
+.close {
+  flex: none;
+  margin-inline-start: auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: none;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+
+.close:hover {
+  background: var(--color-inverse-hover);
+}
+
+.head button:focus-visible {
+  outline-color: var(--color-white);
+  outline-offset: -0.1875rem;
+  border-radius: var(--radius-pill);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  margin: 1rem 0.25rem 0 0;
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-inverse-track-soft);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-white);
+  font: var(--weight-semibold) 1rem / 1 var(--font-body);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.tab:hover {
+  background: var(--color-inverse-hover-soft);
+}
+
+.tab[aria-pressed="true"] {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.tab[aria-pressed="true"] .whatsappIcon {
+  color: var(--color-whatsapp);
+}
+
+.channel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.channel[hidden] {
+  display: none;
+}
+
+.scrim {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .panel {
+    inset: 0.75rem 0 0;
+    width: auto;
+    height: auto;
+    border-radius: 1.75rem 1.75rem 0 0;
+    transform: translateY(2.5rem);
+  }
+
+  .open {
+    transform: none;
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    z-index: var(--z-scrim);
+    inset: 0;
+    background: var(--color-scrim);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.2s,
+      visibility 0s 0.2s;
+  }
+
+  .scrimOpen {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1023px) {
+  .panel {
+    inset: auto 1.5rem 1.5rem auto;
+    width: 26.875rem;
+    height: min(43.75rem, 100vh - 3rem);
+    border-radius: 1.75rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .panel {
+    font-size: 1rem;
+  }
+
+  .subtitle {
+    white-space: normal;
+  }
+
+  .who {
+    gap: 0.625rem;
+  }
+
+  .head {
+    padding-inline: 0.875rem 0.5rem;
+  }
+}

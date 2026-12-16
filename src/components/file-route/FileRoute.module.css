@@ -1,0 +1,42 @@
+.root {
+  position: relative;
+}
+
+/* The line sits above section backgrounds and below section content */
+.route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-route);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.route path {
+  fill: none;
+  stroke-width: 2;
+}
+
+.track {
+  stroke: var(--color-line-route);
+}
+
+.progress {
+  stroke: var(--color-blue);
+}
+
+/* Over navy bands the same line is drawn in the inverse colours */
+.trackInverse {
+  stroke: var(--color-inverse-track);
+}
+
+.progressInverse {
+  stroke: var(--color-sky);
+}
+
+.head {
+  fill: var(--color-blue);
+  stroke: var(--color-white);
+  stroke-width: 3;
+}

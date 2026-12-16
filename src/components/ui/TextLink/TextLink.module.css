@@ -1,0 +1,18 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-link);
+  font-weight: var(--weight-semibold);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3125rem;
+}
+
+.onInverse {
+  color: var(--color-white);
+  font-weight: var(--weight-medium);
+}
+
+.onInverse:hover {
+  color: var(--color-white);
+}

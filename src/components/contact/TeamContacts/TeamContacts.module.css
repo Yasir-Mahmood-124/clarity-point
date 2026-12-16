@@ -1,0 +1,132 @@
+.title {
+  font-size: 1.5rem;
+  letter-spacing: -0.018em;
+  color: var(--color-on-inverse);
+  margin: 0 1rem 0.5rem;
+}
+
+.list {
+  margin: 0 1rem;
+}
+
+.list li {
+  border-top: 1px solid var(--color-inverse-divider);
+}
+
+.list li:first-child {
+  border-top: 0;
+}
+
+.link,
+.list li > div {
+  position: relative;
+  display: block;
+  padding: 0.9375rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.list span {
+  display: block;
+  font-size: 0.96875rem;
+  color: var(--color-on-inverse-subtle);
+}
+
+.list b {
+  display: block;
+  font: var(--weight-semibold) 1.1875rem / 1.4 var(--font-heading);
+  letter-spacing: -0.006em;
+  word-spacing: var(--word-spacing-heading);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--duration-fast);
+}
+
+/* A chevron slides in on hover */
+.link::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 2px;
+  top: 50%;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border: solid var(--color-sky);
+  border-width: 2px 2px 0 0;
+  transform: translate(-0.5rem, -50%) rotate(45deg);
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    transform var(--duration-base);
+}
+
+.link:hover {
+  color: inherit;
+}
+
+.link:hover b {
+  color: var(--color-sky);
+}
+
+.link:hover::after,
+.link:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%) rotate(45deg);
+}
+
+.hours b {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.5;
+}
+
+.list .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5625rem;
+  margin-top: 0.5rem;
+  color: var(--color-on-inverse);
+}
+
+.status i {
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: var(--radius-round);
+  background: var(--color-status-away);
+}
+
+.status i.open {
+  background: var(--color-status-live);
+  animation: pulse 2.4s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-status-live) 50%, transparent);
+  }
+
+  60%,
+  100% {
+    box-shadow: 0 0 0 0.5625rem color-mix(in srgb, var(--color-status-live) 0%, transparent);
+  }
+}
+
+@media (max-width: 1023px) {
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2rem;
+  }
+
+  .list li:nth-child(2) {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 699px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .list li:nth-child(2) {
+    border-top: 1px solid var(--color-inverse-divider);
+  }
+}

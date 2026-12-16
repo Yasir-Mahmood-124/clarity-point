@@ -1,0 +1,12 @@
+.decide {
+  font-size: 1.5rem;
+  line-height: 1.55;
+  color: var(--color-on-inverse-lead);
+  letter-spacing: -0.006em;
+}
+
+@media (max-width: 699px) {
+  .decide {
+    font-size: 1.21875rem;
+  }
+}

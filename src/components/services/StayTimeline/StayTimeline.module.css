@@ -1,0 +1,71 @@
+.day {
+  position: relative;
+  margin-top: 0.625rem;
+  height: 4.75rem;
+  font-size: 1.0625rem;
+}
+
+.day::before,
+.day::after {
+  content: "";
+  position: absolute;
+  top: 0.75rem;
+  height: 0.1875rem;
+}
+
+/* Time already counted */
+.day::before {
+  left: 0;
+  width: 66%;
+  background: var(--color-blue);
+}
+
+/* Beyond the limit: a dotted line */
+.day::after {
+  left: 66%;
+  right: 0;
+  background: radial-gradient(circle, var(--color-border-station) 1.6px, transparent 2px) 0 50% / 0.75rem 0.25rem repeat-x;
+}
+
+.start,
+.limit {
+  position: absolute;
+  z-index: 1;
+  border-radius: var(--radius-round);
+}
+
+.start {
+  left: 0;
+  top: 0.25rem;
+  width: 1.1875rem;
+  height: 1.1875rem;
+  background: var(--color-blue);
+}
+
+.limit {
+  left: 66%;
+  top: 0;
+  width: 1.6875rem;
+  height: 1.6875rem;
+  margin-left: -0.8125rem;
+  background: var(--color-white);
+  border: 0.25rem solid var(--color-blue);
+}
+
+.startLabel,
+.limitLabel {
+  position: absolute;
+  top: 2.5rem;
+}
+
+.startLabel {
+  left: 0;
+  color: var(--color-text-muted);
+}
+
+.limitLabel {
+  left: 66%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-weight: var(--weight-bold);
+}
