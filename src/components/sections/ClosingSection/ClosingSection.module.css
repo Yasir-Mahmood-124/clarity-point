@@ -1,0 +1,90 @@
+.section {
+  position: relative;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 14.75rem;
+  gap: 7.5rem;
+  align-items: center;
+  padding-block: 1.5rem 9rem;
+}
+
+.page .inner {
+  padding-top: 8rem;
+}
+
+.title {
+  font-size: var(--text-display);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+  max-width: 12em;
+}
+
+.text {
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  margin: 1.25rem 0 2rem;
+}
+
+.spaced {
+  margin-top: 2rem;
+}
+
+.mark {
+  position: relative;
+  width: 13.25rem;
+}
+
+.markImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 696;
+}
+
+/* The centre of the pin's ring, where the file line ends */
+.end {
+  position: absolute;
+  left: 52.2%;
+  top: 46.3%;
+  width: 1px;
+  height: 1px;
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-block: 3.5rem 5rem;
+  }
+
+  .page .inner {
+    padding-top: 6rem;
+  }
+
+  .mark {
+    grid-row: 1;
+    width: 7.75rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .inner {
+    padding-block: 4.5rem 5rem;
+    gap: 1.75rem;
+  }
+
+  .title {
+    font-size: 2.375rem;
+  }
+
+  .text {
+    font-size: 1.125rem;
+    margin: 0.875rem 0 1.625rem;
+  }
+
+  .mark {
+    width: 7rem;
+  }
+}

@@ -1,0 +1,78 @@
+/* Pieces shared by the assistant and the WhatsApp side of the help panel */
+
+.foot {
+  flex: none;
+  padding: 0.75rem 1rem 0.875rem;
+  box-shadow: 0 -1px 0 var(--color-line);
+}
+
+.small {
+  text-wrap: pretty;
+  margin: 0.5625rem 0.5rem 0;
+  font-size: 0.90625rem;
+  line-height: 1.42;
+  color: var(--color-text-muted);
+}
+
+.inlineButton {
+  border: 0;
+  background: none;
+  padding: 0.25rem 0;
+  margin: 0;
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-soft);
+  color: var(--color-ink);
+  font: var(--weight-semibold) 1rem / 1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.action:hover {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+.action:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+.actionWhatsApp {
+  background: var(--color-whatsapp);
+  color: var(--color-white);
+}
+
+.actionWhatsApp:hover {
+  background: var(--color-whatsapp-hover);
+  color: var(--color-white);
+}
+
+@media (max-width: 1023px) {
+  .foot {
+    padding-bottom: max(0.875rem, env(safe-area-inset-bottom));
+  }
+}

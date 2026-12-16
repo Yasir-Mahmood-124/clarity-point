@@ -1,0 +1,53 @@
+.section {
+  position: relative;
+  scroll-margin-top: 4.5rem;
+}
+
+.inner {
+  padding-block: 0 8rem;
+}
+
+.spacedTop {
+  padding-top: 8rem;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 5.5rem;
+}
+
+.side {
+  position: relative;
+}
+
+@media (max-width: 1239px) {
+  .split {
+    gap: 3.5rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    padding-block: 0 5.5rem;
+  }
+
+  .spacedTop {
+    padding-top: 5.5rem;
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .inner {
+    padding-block: 0 4.75rem;
+  }
+
+  .spacedTop {
+    padding-top: 4.75rem;
+  }
+}

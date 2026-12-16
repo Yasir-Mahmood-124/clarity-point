@@ -1,0 +1,81 @@
+/* Buttons are fully round, like the letters of the logo */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: var(--weight-semibold) 1.0625rem / 1.25 var(--font-body);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+.button[aria-disabled="true"] {
+  cursor: default;
+}
+
+.primary {
+  background: var(--color-blue);
+  color: var(--color-white);
+}
+
+.primary:hover {
+  background: var(--color-blue-deep);
+  color: var(--color-white);
+}
+
+.secondary {
+  background: var(--color-surface-soft);
+  color: var(--color-ink);
+}
+
+.secondary:hover {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+/* Secondary button placed on a tinted panel */
+.secondaryOnTint {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.secondaryOnTint:hover {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+/* Light button placed on a navy band */
+.light {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.light:hover {
+  background: var(--color-surface-soft);
+  color: var(--color-ink);
+}
+
+.compact {
+  min-height: 3rem;
+  padding: 0.5rem 1.375rem;
+  font-size: 1.03125rem;
+}
+
+.block {
+  width: 100%;
+}

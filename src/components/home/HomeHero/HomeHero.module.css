@@ -1,0 +1,131 @@
+.hero {
+  position: relative;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 31.25rem;
+  gap: 4.5rem;
+  align-items: center;
+  padding-block: 3rem 7.5rem;
+}
+
+.label {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-blue);
+  margin-bottom: 1.125rem;
+}
+
+.title {
+  font-size: var(--text-display);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+}
+
+.lead {
+  font-size: 1.21875rem;
+  line-height: 1.62;
+  color: var(--color-text-muted);
+  margin: 1.5rem 0 2.125rem;
+  max-width: 33em;
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.125rem;
+  margin-top: 1.375rem;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.visual {
+  position: relative;
+  padding-bottom: 12.25rem;
+}
+
+.hero .photo {
+  height: 30.25rem;
+  margin-inline-start: 2.25rem;
+  border-radius: var(--radius-pin-xl);
+}
+
+/* Short desktop screens (laptops): keep the message and actions in view */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .inner {
+    align-items: start;
+    padding-top: 2rem;
+  }
+
+  .lead {
+    margin: 1.25rem 0 1.75rem;
+  }
+}
+
+@media (max-width: 1239px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) 25.625rem;
+    gap: 3rem;
+  }
+
+  .title {
+    font-size: 2.875rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: 2.5rem 5rem;
+  }
+
+  .title {
+    font-size: 3.25rem;
+  }
+
+  .visual {
+    padding-bottom: 14.125rem;
+  }
+
+  .hero .photo {
+    margin: 0;
+    height: 28.75rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .inner {
+    padding-block: 2rem 4.5rem;
+    gap: 2.5rem;
+  }
+
+  .label {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+    text-wrap: balance;
+    line-height: 1.4;
+  }
+
+  .title {
+    font-size: 2.3125rem;
+    line-height: 1.14;
+  }
+
+  .lead {
+    font-size: 1.125rem;
+    margin: 1.125rem 0 1.625rem;
+  }
+
+  .visual {
+    padding-bottom: 0;
+  }
+
+  .hero .photo {
+    height: 16.875rem;
+    border-radius: var(--radius-pin-md);
+  }
+}

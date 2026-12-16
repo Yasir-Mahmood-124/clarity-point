@@ -1,0 +1,11 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 699px) {
+  .group > :is(a, button) {
+    width: 100%;
+  }
+}

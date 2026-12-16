@@ -1,0 +1,83 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem 2.5rem;
+  margin-top: 3rem;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card .photo {
+  height: 20.625rem;
+  margin-bottom: 1.625rem;
+}
+
+.image {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.card:hover .image {
+  transform: scale(1.035);
+}
+
+.name {
+  font-size: 1.6875rem;
+  letter-spacing: -0.02em;
+  transition: color var(--duration-fast);
+}
+
+.card:hover .name {
+  color: var(--color-blue);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 0.875rem 0 0.75rem;
+}
+
+.facts dt {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.facts dd {
+  font-weight: var(--weight-medium);
+  line-height: 1.45;
+  margin-top: 2px;
+  text-wrap: balance;
+}
+
+.link {
+  margin-top: auto;
+}
+
+.card:hover .link {
+  --arrow-width: 2.625rem;
+}
+
+@media (max-width: 699px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-top: 1.875rem;
+  }
+
+  .card .photo {
+    height: 13.75rem;
+    margin-bottom: 1.125rem;
+  }
+
+  .name {
+    font-size: 1.4375rem;
+  }
+
+  .facts {
+    gap: 1rem;
+  }
+}

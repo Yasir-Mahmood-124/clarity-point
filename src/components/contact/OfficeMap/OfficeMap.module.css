@@ -1,0 +1,280 @@
+.map {
+  --pin-x: 68%;
+  --pin-y: 18.1875rem;
+
+  position: relative;
+  height: 35rem;
+  border-radius: 2.875rem 2.875rem 2.875rem 0.625rem;
+  overflow: hidden;
+  background: var(--color-map-ground);
+  isolation: isolate;
+}
+
+/* The art is anchored so the office (816, 291) sits under the pin */
+.art {
+  position: absolute;
+  left: calc(var(--pin-x) - 51rem);
+  top: calc(var(--pin-y) - 18.1875rem);
+  width: 75rem;
+  height: 35rem;
+  max-width: none;
+  transform-origin: 51rem 18.1875rem;
+  transform: scale(calc(var(--zoom, 1) * var(--map-scale, 1)));
+  transition: transform 0.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* Map colours */
+.blocks {
+  fill: var(--color-map-block);
+}
+
+.streets,
+.street {
+  stroke: var(--color-white);
+}
+
+.water {
+  stroke: var(--color-map-water);
+}
+
+.mainRoad {
+  stroke: var(--color-map-road);
+}
+
+.way {
+  stroke: var(--color-blue);
+  stroke-dasharray: 430;
+  animation: way 1.4s 0.5s var(--ease-standard) both;
+}
+
+.station {
+  fill: var(--color-white);
+  stroke: var(--color-blue);
+}
+
+.art text {
+  font: var(--weight-semibold) 0.9375rem / 1 var(--font-body);
+  fill: var(--color-map-label);
+}
+
+.art .waterLabel {
+  fill: var(--color-map-label-water);
+  font-weight: var(--weight-medium);
+}
+
+.art .area {
+  font-size: 1.1875rem;
+  fill: var(--color-ink);
+  font-family: var(--font-heading);
+}
+
+@keyframes way {
+  from {
+    stroke-dashoffset: 430;
+  }
+}
+
+/* The logo pin over the office, with a pulsing ring at its foot */
+.pin {
+  position: absolute;
+  z-index: 1;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: 4.875rem;
+  margin: -5.75rem 0 0 -2.4375rem;
+  animation: pin 0.6s 0.2s var(--ease-spring) both;
+}
+
+.pin img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: translateY(-2.875rem);
+  }
+}
+
+.ring {
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: 1.625rem;
+  height: 0.75rem;
+  margin: -0.375rem 0 0 -0.8125rem;
+  border-radius: var(--radius-round);
+  background: var(--color-pin-ring);
+  animation: ring 2.6s 1s infinite;
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+
+  75%,
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* Zoom controls */
+.zoom {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 1.375rem;
+  top: 1.375rem;
+  display: grid;
+  background: var(--color-white);
+  border-radius: 1.125rem;
+  box-shadow: var(--shadow-zoom);
+  overflow: hidden;
+}
+
+.zoom button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.zoom button + button {
+  border-top: 1px solid var(--color-line);
+}
+
+.zoom button:hover {
+  background: var(--color-surface-soft);
+}
+
+.zoom button:focus-visible {
+  outline-offset: -0.25rem;
+  border-radius: 0.875rem;
+}
+
+.zoom button[aria-disabled="true"] {
+  color: var(--color-text-inactive);
+  cursor: default;
+  background: none;
+}
+
+/* Address card */
+.place {
+  position: absolute;
+  z-index: 2;
+  inset-inline-start: 1.75rem;
+  bottom: 1.75rem;
+  width: 25.5rem;
+  padding: 2.125rem 2.125rem 2rem;
+  border-radius: 2rem 2rem 2rem 0.4375rem;
+  background: var(--color-white);
+  box-shadow: var(--shadow-place-card);
+}
+
+.title {
+  font-size: 2rem;
+}
+
+.address {
+  margin-top: 0.875rem;
+  font: var(--weight-semibold) 1.1875rem / 1.55 var(--font-heading);
+  letter-spacing: -0.008em;
+}
+
+.note {
+  margin-top: 0.625rem;
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.place .action {
+  padding-inline: 1.5rem;
+}
+
+@media (max-width: 1239px) {
+  .art .area.minor {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .map {
+    --pin-x: 69%;
+  }
+}
+
+@media (max-width: 699px) {
+  .map {
+    --pin-x: 52%;
+    --pin-y: 12.25rem;
+    --map-scale: 0.74;
+
+    height: auto;
+    padding: 19.375rem 0.5rem 0.5rem;
+    border-radius: 2rem 2rem 2rem 0.5rem;
+  }
+
+  .art .minor {
+    display: none;
+  }
+
+  .art text {
+    font-size: 1.15625rem;
+  }
+
+  .art .area {
+    font-size: 1.4375rem;
+  }
+
+  .pin {
+    width: 4.125rem;
+    margin: -4.875rem 0 0 -2.0625rem;
+  }
+
+  .place {
+    position: relative;
+    inset: auto;
+    width: auto;
+    padding: 1.625rem 1.375rem 1.375rem;
+    border-radius: 1.625rem 1.625rem 1.625rem 0.375rem;
+  }
+
+  .title {
+    font-size: 1.6875rem;
+  }
+
+  .address {
+    font-size: 1.125rem;
+  }
+
+  .actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .place .action {
+    flex: 1;
+    padding-inline: 0.5rem;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .zoom {
+    inset-inline-end: 0.875rem;
+    top: 0.875rem;
+  }
+}

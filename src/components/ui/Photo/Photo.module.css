@@ -1,0 +1,16 @@
+/* Photos carry the logo pin's outline: three round corners and one point */
+.frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-pin-lg);
+  background: var(--color-surface-photo);
+}
+
+.pointEnd {
+  border-radius: var(--radius-pin-lg-alt);
+}
+
+.image {
+  object-fit: cover;
+}

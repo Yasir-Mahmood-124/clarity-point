@@ -1,0 +1,46 @@
+.band {
+  position: relative;
+  margin-inline: 1.5rem;
+  background: var(--color-surface-inverse);
+  color: var(--color-on-inverse);
+  border-radius: var(--radius-band);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 5.5rem;
+  align-items: center;
+  padding-block: 6rem;
+}
+
+.alignStart {
+  align-items: start;
+  padding-block: 5.5rem;
+}
+
+@media (max-width: 1239px) {
+  .inner {
+    gap: 3.5rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .band {
+    margin-inline: 0;
+    border-radius: var(--radius-band-tablet);
+  }
+
+  .band .inner {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding-block: 4.25rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .band .inner {
+    padding-block: 3.5rem;
+    gap: 1.5rem;
+  }
+}

@@ -1,0 +1,307 @@
+/* One enquiry desk: the form on a tint, the navy side beside it */
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25.25rem;
+  padding: 0.875rem;
+  background: var(--color-surface-tint);
+  border-radius: 2.875rem 2.875rem 2.875rem 0.625rem;
+}
+
+.form {
+  container-type: inline-size;
+  padding: 2.625rem 3.5rem 2.625rem 2.5rem;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.modeHint {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.tip {
+  margin-top: 0.875rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: 1.125rem;
+  background: var(--color-surface-info);
+  font-size: 1rem;
+  line-height: 1.5;
+  animation: appear 0.3s;
+}
+
+/* Two fields side by side; subgrid keeps labels, hints and inputs level */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.25rem;
+}
+
+.pair > div {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  align-items: end;
+}
+
+.optionalPair {
+  margin-top: 1.5rem;
+}
+
+@container (max-width: 41.25rem) {
+  .optionalPair {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+
+  .optionalPair > div {
+    display: block;
+    grid-row: auto;
+  }
+}
+
+/* Privacy agreement */
+.agree {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+  min-height: 2.75rem;
+}
+
+.agree input {
+  position: relative;
+  flex: none;
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border-radius: 0.5625rem;
+  background: var(--color-white);
+  box-shadow: inset 0 0 0 2px var(--color-border-control);
+  cursor: pointer;
+}
+
+.agree input:checked {
+  box-shadow: none;
+  background: var(--color-blue);
+}
+
+.agree input:checked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-white);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 14.5l4.2 4.2L20.2 10'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+.agree input:focus-visible {
+  outline: 0.1875rem solid var(--color-blue);
+  outline-offset: 0.1875rem;
+}
+
+.agreeInvalid input {
+  box-shadow: inset 0 0 0 0.15625rem var(--color-danger);
+}
+
+.agree label {
+  margin: 0;
+  font-weight: var(--weight-medium);
+  line-height: 1.55;
+}
+
+.agree a {
+  color: var(--color-link);
+  text-underline-offset: 0.25rem;
+}
+
+.failed {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.125rem;
+  padding: 1.125rem 1.375rem;
+  border-radius: 1.25rem;
+  background: var(--color-danger-surface);
+  color: var(--color-danger-strong);
+  line-height: 1.5;
+  font-weight: var(--weight-medium);
+  animation: appear 0.3s;
+}
+
+.failed svg {
+  flex: none;
+  margin-top: 0.1875rem;
+}
+
+/* Submit */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1.125rem;
+}
+
+.submit {
+  min-height: 3.875rem;
+  padding-inline: 2rem;
+  font-size: 1.125rem;
+}
+
+.submit[aria-disabled="true"] {
+  cursor: default;
+}
+
+.arrow {
+  position: relative;
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  margin-inline-start: 1rem;
+  border-radius: 2px;
+  background: currentColor;
+  transition: width var(--duration-base);
+}
+
+.arrow::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -0.25rem;
+  top: -0.1875rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-round);
+  background: currentColor;
+}
+
+.submit:hover .arrow {
+  width: 2.375rem;
+}
+
+/* While sending, a point runs back and forth along the line */
+.sending {
+  position: relative;
+  display: block;
+  width: 2.875rem;
+  height: 2px;
+  margin-inline-start: 1rem;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.sending::after {
+  content: "";
+  position: absolute;
+  top: -0.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-round);
+  background: currentColor;
+  animation: run 1s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate;
+}
+
+@keyframes run {
+  from {
+    inset-inline-start: 0;
+  }
+
+  to {
+    inset-inline-start: 2.25rem;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3125rem);
+  }
+}
+
+/* Navy side */
+.side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.375rem;
+  padding: 0.875rem 0.875rem 1.375rem;
+  border-radius: 2.125rem 2.125rem 2.125rem 0.5rem;
+  background: var(--color-surface-inverse);
+  color: var(--color-on-inverse);
+}
+
+.side :is(a, button):focus-visible {
+  outline-color: var(--color-on-inverse);
+}
+
+@media (max-width: 1239px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr) 20.625rem;
+  }
+
+  .form {
+    padding: 2.25rem 2.25rem 2.25rem 1.625rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+
+  .form {
+    padding: 2.5rem 2.75rem 2.875rem 1.875rem;
+  }
+
+  .side {
+    display: block;
+    padding: 2.125rem 1.5rem 1.375rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .desk {
+    padding: 0.375rem;
+    border-radius: 2rem 2rem 2rem 0.5rem;
+  }
+
+  .form {
+    padding: 1.75rem 0.875rem;
+  }
+
+  .pair {
+    grid-template-columns: 1fr;
+    row-gap: 1.375rem;
+  }
+
+  .pair > div {
+    display: block;
+    grid-row: auto;
+  }
+
+  /* Stacked fields no longer need to stay level with a neighbour's hint */
+  .pair [data-hint-spacer] {
+    display: none;
+  }
+
+  .optionalPair {
+    margin-top: 1.375rem;
+  }
+
+  .actions .submit {
+    width: 100%;
+    padding-inline: 0.75rem;
+    font-size: 1.0625rem;
+    white-space: nowrap;
+  }
+
+  .side {
+    border-radius: 1.6875rem 1.6875rem 1.6875rem 0.375rem;
+    padding: 1.875rem 0.75rem 0.875rem;
+  }
+}
