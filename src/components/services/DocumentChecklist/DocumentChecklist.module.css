@@ -22,7 +22,7 @@
   height: 1.625rem;
   margin: 0;
   border-radius: var(--radius-round);
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   box-shadow: inset 0 0 0 2px var(--color-border-control);
   cursor: pointer;
   transition:
@@ -31,14 +31,14 @@
 }
 
 .item:hover input {
-  box-shadow: inset 0 0 0 2px var(--color-blue);
+  box-shadow: inset 0 0 0 2px var(--color-accent);
 }
 
 /* The tick is drawn with a mask so its colour comes from a token */
 .item input:checked {
   box-shadow: none;
   background:
-    var(--color-blue);
+    var(--color-accent);
   position: relative;
 }
 
@@ -46,13 +46,13 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 13.4l3.8 3.8 7.4-8'/%3E%3C/svg%3E")
     center / 100% 100% no-repeat;
 }
 
 .item input:focus-visible {
-  outline: 0.1875rem solid var(--color-blue);
+  outline: 0.1875rem solid var(--color-focus);
   outline-offset: 0.1875rem;
 }
 
@@ -66,7 +66,7 @@
 }
 
 .count b {
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 @media (max-width: 699px) {

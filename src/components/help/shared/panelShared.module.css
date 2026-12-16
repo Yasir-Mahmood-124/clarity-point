@@ -43,7 +43,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-surface-soft);
-  color: var(--color-ink);
+  color: var(--color-text);
   font: var(--weight-semibold) 1rem / 1.2 var(--font-body);
   text-decoration: none;
   cursor: pointer;
@@ -53,8 +53,8 @@
 }
 
 .action:hover {
-  background: var(--color-ink);
-  color: var(--color-white);
+  background: var(--color-fill-strong);
+  color: var(--color-on-fill-strong);
 }
 
 .action:focus-visible {
@@ -63,12 +63,12 @@
 
 .actionWhatsApp {
   background: var(--color-whatsapp);
-  color: var(--color-white);
+  color: var(--color-on-accent);
 }
 
 .actionWhatsApp:hover {
   background: var(--color-whatsapp-hover);
-  color: var(--color-white);
+  color: var(--color-on-accent);
 }
 
 @media (max-width: 1023px) {

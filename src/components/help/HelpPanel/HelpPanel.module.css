@@ -14,7 +14,7 @@
   box-shadow: var(--shadow-panel);
   font-size: 1.03125rem;
   line-height: 1.5;
-  color: var(--color-ink);
+  color: var(--color-text);
   visibility: hidden;
   opacity: 0;
   transform: translateY(0.875rem);
@@ -49,8 +49,8 @@
 
 .head {
   flex: none;
-  background: var(--color-ink);
-  color: var(--color-white);
+  background: var(--color-surface-inverse);
+  color: var(--color-on-inverse);
   padding: 1.125rem 1rem 1rem 1.25rem;
 }
 
@@ -62,11 +62,11 @@
 
 .avatar {
   flex: none;
-  color: var(--color-blue);
+  color: var(--color-text-accent);
   width: 2.875rem;
   height: 2.875rem;
   border-radius: var(--radius-round);
-  background: var(--color-white);
+  background: var(--color-inverse-control);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -122,7 +122,7 @@
   border: 0;
   border-radius: var(--radius-round);
   background: none;
-  color: var(--color-white);
+  color: var(--color-on-inverse);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -135,7 +135,7 @@
 }
 
 .head button:focus-visible {
-  outline-color: var(--color-white);
+  outline-color: var(--color-on-inverse);
   outline-offset: -0.1875rem;
   border-radius: var(--radius-pill);
 }
@@ -159,7 +159,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: none;
-  color: var(--color-white);
+  color: var(--color-on-inverse);
   font: var(--weight-semibold) 1rem / 1 var(--font-body);
   cursor: pointer;
   transition:
@@ -172,8 +172,8 @@
 }
 
 .tab[aria-pressed="true"] {
-  background: var(--color-white);
-  color: var(--color-ink);
+  background: var(--color-inverse-control);
+  color: var(--color-on-inverse-control);
 }
 
 .tab[aria-pressed="true"] .whatsappIcon {

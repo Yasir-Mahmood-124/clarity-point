@@ -6,7 +6,7 @@
   width: 1rem;
   height: 1rem;
   border-radius: var(--radius-round);
-  background: var(--color-white);
+  background: var(--color-surface);
   border: 2px solid var(--color-border-station);
   transition:
     background-color var(--duration-base),
@@ -19,8 +19,8 @@
 
 /* Set by the file line once it has passed this point */
 .station[data-active] {
-  background: var(--color-blue);
-  border-color: var(--color-blue);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 @media (max-width: 1023px) {

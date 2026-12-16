@@ -44,7 +44,7 @@
 }
 
 .card:hover .name {
-  color: var(--color-blue);
+  color: var(--color-text-accent);
 }
 
 .question {

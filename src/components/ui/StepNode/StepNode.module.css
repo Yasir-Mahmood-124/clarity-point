@@ -14,26 +14,26 @@
 
 .inverse {
   border: 2px solid var(--color-inverse-node);
-  background: var(--color-ink);
-  color: var(--color-white);
+  background: var(--color-surface-inverse);
+  color: var(--color-on-inverse);
 }
 
 .inverse[data-active] {
   background: var(--color-sky);
   border-color: var(--color-sky);
-  color: var(--color-ink);
+  color: var(--color-on-sky);
 }
 
 .light {
   border: 2px solid var(--color-border-station);
-  background: var(--color-white);
-  color: var(--color-ink);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 .light[data-active] {
-  background: var(--color-blue);
-  border-color: var(--color-blue);
-  color: var(--color-white);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 @media (max-width: 699px) {

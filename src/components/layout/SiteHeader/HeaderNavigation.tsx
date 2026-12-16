@@ -11,13 +11,14 @@ import { primaryCtas } from "@/content/common";
 import { cx } from "@/lib/cx";
 import { currentState } from "@/lib/navigation";
 
+import { ThemeSwitcher } from "../ThemeSwitcher/ThemeSwitcher";
 import styles from "./SiteHeader.module.css";
 
 interface HeaderNavigationProps {
   logo: React.ReactNode;
 }
 
-/** Desktop navigation, the quote button and the mobile menu. */
+/** Desktop navigation, theme switcher, quote button and the mobile menu. */
 export function HeaderNavigation({ logo }: HeaderNavigationProps) {
   const pathname = usePathname();
   const menuId = useId();
@@ -50,6 +51,7 @@ export function HeaderNavigation({ logo }: HeaderNavigationProps) {
             </Link>
           ))}
         </nav>
+        <ThemeSwitcher variant="compact" className={styles.theme} />
         <ButtonLink href={primaryCtas.quote.href} variant="secondary" size="compact" className={styles.quote}>
           {primaryCtas.quote.label}
         </ButtonLink>
@@ -77,6 +79,7 @@ export function HeaderNavigation({ logo }: HeaderNavigationProps) {
             {item.label}
           </Link>
         ))}
+        <ThemeSwitcher variant="full" className={styles.menuTheme} />
         <ButtonLink href={primaryCtas.quote.href} className={styles.menuCta} onNavigate={closeMenu}>
           {primaryCtas.quote.label}
         </ButtonLink>

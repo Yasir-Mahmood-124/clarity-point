@@ -32,7 +32,7 @@
 }
 
 .header .label {
-  color: var(--color-blue);
+  color: var(--color-text-accent);
   font-weight: var(--weight-semibold);
   margin-bottom: 0.25rem;
 }
@@ -69,7 +69,7 @@
 
 .run {
   width: var(--progress, 0%);
-  background: var(--color-blue);
+  background: var(--color-accent);
   transition: width 0.45s var(--ease-standard);
 }
 
@@ -86,7 +86,7 @@
 .segment {
   inset-inline-start: var(--segment-start);
   width: var(--segment-width);
-  background: var(--color-blue);
+  background: var(--color-accent);
   animation: segment-grow var(--stage-duration) linear both paused;
 }
 
@@ -102,9 +102,9 @@
   inset-inline-end: 0;
   width: 1.0625rem;
   height: 1.0625rem;
-  border: 3px solid var(--color-white);
+  border: 3px solid var(--color-surface-raised);
   border-radius: var(--radius-round);
-  background: var(--color-blue);
+  background: var(--color-accent);
   translate: 50% -50%;
 }
 
@@ -137,7 +137,7 @@
   width: 1rem;
   height: 1rem;
   border-radius: var(--radius-round);
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   border: 2px solid var(--color-border-control);
   transition:
     background-color var(--duration-base) 0.15s,
@@ -146,12 +146,12 @@
 }
 
 .done i {
-  background: var(--color-blue);
-  border-color: var(--color-blue);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .now {
-  color: var(--color-ink);
+  color: var(--color-text);
   font-weight: var(--weight-bold);
 }
 
@@ -160,11 +160,11 @@
 }
 
 .stage:hover {
-  color: var(--color-ink);
+  color: var(--color-text);
 }
 
 .stage:hover i {
-  border-color: var(--color-blue);
+  border-color: var(--color-accent);
 }
 
 /* The update for the chosen stage */

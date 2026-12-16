@@ -39,12 +39,12 @@
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
-    background: var(--color-blue);
-    color: var(--color-white);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .quote:hover {
-    color: var(--color-white);
+    color: var(--color-on-accent);
   }
 
   .quote:focus-visible {

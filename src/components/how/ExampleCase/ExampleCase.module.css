@@ -23,7 +23,7 @@
 
 .label {
   display: block;
-  color: var(--color-blue);
+  color: var(--color-text-accent);
   font-weight: var(--weight-semibold);
   margin-bottom: 0.75rem;
 }

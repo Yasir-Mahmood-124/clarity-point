@@ -14,7 +14,7 @@
   margin: 0;
   padding: 0.5625rem 1.25rem 0.5625rem 0.5625rem;
   border-radius: 1.5rem;
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   cursor: pointer;
   line-height: 1.3;
   box-shadow: inset 0 0 0 1.5px transparent;
@@ -74,7 +74,7 @@
   top: 0.1875rem;
   width: 0.3125rem;
   height: 0.5625rem;
-  border: solid var(--color-white);
+  border: solid var(--color-on-accent);
   border-width: 0 0.1375rem 0.1375rem 0;
   transform: rotate(45deg) scale(0);
   transition: transform var(--duration-base) var(--ease-spring);
@@ -90,12 +90,12 @@
 }
 
 .option:has(:checked) {
-  box-shadow: inset 0 0 0 0.15625rem var(--color-blue);
+  box-shadow: inset 0 0 0 0.15625rem var(--color-accent);
 }
 
 .option:has(:checked) .check {
-  background: var(--color-blue);
-  border-color: var(--color-blue);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .option:has(:checked) .check::after {
@@ -103,7 +103,7 @@
 }
 
 .option:has(:focus-visible) {
-  outline: 0.1875rem solid var(--color-blue);
+  outline: 0.1875rem solid var(--color-focus);
   outline-offset: 0.1875rem;
 }
 

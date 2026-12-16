@@ -1,0 +1,15 @@
+/*
+ * Show only the logo that suits the current theme (see lib/theme.ts).
+ * !important: the sizing class passed in also sets display.
+ */
+.forDark {
+  display: none !important;
+}
+
+:global(:root[data-theme="dark"]) .forLight {
+  display: none !important;
+}
+
+:global(:root[data-theme="dark"]) .forDark {
+  display: block !important;
+}

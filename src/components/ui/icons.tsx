@@ -97,6 +97,32 @@ export function CheckIcon({ size = 22, strokeWidth = 2.4, ...props }: IconProps)
   );
 }
 
+export function SunIcon({ size = 18, ...props }: IconProps) {
+  return (
+    <Svg size={size} strokeWidth={1.8} {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" />
+    </Svg>
+  );
+}
+
+export function MoonIcon({ size = 18, ...props }: IconProps) {
+  return (
+    <Svg size={size} strokeWidth={1.8} {...props}>
+      <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+    </Svg>
+  );
+}
+
+export function MonitorIcon({ size = 18, ...props }: IconProps) {
+  return (
+    <Svg size={size} strokeWidth={1.8} {...props}>
+      <rect x="3" y="4" width="18" height="12.5" rx="2" />
+      <path d="M8.5 20.5h7M12 16.5v4" />
+    </Svg>
+  );
+}
+
 /**
  * "Done" illustration: a line of the file route ending in a ticked point.
  * The tone class sets the colour through currentColor.
@@ -119,7 +145,7 @@ export function RouteDoneIcon({ className }: { className?: string }) {
       <circle cx="118" cy="13" r="10" fill="currentColor" />
       <path
         d="M113.5 13.2l3.2 3.2 5.8-6.2"
-        stroke="var(--color-white)"
+        stroke="var(--color-on-accent)"
         strokeWidth="2.6"
         strokeLinejoin="round"
       />

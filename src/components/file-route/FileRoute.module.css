@@ -23,7 +23,7 @@
 }
 
 .progress {
-  stroke: var(--color-blue);
+  stroke: var(--color-accent);
 }
 
 /* Over navy bands the same line is drawn in the inverse colours */
@@ -36,7 +36,7 @@
 }
 
 .head {
-  fill: var(--color-blue);
-  stroke: var(--color-white);
+  fill: var(--color-accent);
+  stroke: var(--color-surface);
   stroke-width: 3;
 }

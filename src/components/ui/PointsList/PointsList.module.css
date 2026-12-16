@@ -25,7 +25,7 @@
   width: 1rem;
   height: 1rem;
   border-radius: var(--radius-round);
-  background: var(--color-blue);
+  background: var(--color-accent);
 }
 
 .list > li:last-child {

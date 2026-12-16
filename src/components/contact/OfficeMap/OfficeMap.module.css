@@ -30,7 +30,7 @@
 
 .streets,
 .street {
-  stroke: var(--color-white);
+  stroke: var(--color-map-street);
 }
 
 .water {
@@ -42,14 +42,14 @@
 }
 
 .way {
-  stroke: var(--color-blue);
+  stroke: var(--color-accent);
   stroke-dasharray: 430;
   animation: way 1.4s 0.5s var(--ease-standard) both;
 }
 
 .station {
-  fill: var(--color-white);
-  stroke: var(--color-blue);
+  fill: var(--color-surface-raised);
+  stroke: var(--color-accent);
 }
 
 .art text {
@@ -64,7 +64,7 @@
 
 .art .area {
   font-size: 1.1875rem;
-  fill: var(--color-ink);
+  fill: var(--color-text);
   font-family: var(--font-heading);
 }
 
@@ -130,7 +130,7 @@
   inset-inline-end: 1.375rem;
   top: 1.375rem;
   display: grid;
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   border-radius: 1.125rem;
   box-shadow: var(--shadow-zoom);
   overflow: hidden;
@@ -143,7 +143,7 @@
   height: 3rem;
   border: 0;
   background: none;
-  color: var(--color-ink);
+  color: var(--color-text);
   cursor: pointer;
 }
 
@@ -175,7 +175,7 @@
   width: 25.5rem;
   padding: 2.125rem 2.125rem 2rem;
   border-radius: 2rem 2rem 2rem 0.4375rem;
-  background: var(--color-white);
+  background: var(--color-surface-raised);
   box-shadow: var(--shadow-place-card);
 }
 

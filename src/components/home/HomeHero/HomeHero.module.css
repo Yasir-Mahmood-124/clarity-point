@@ -14,7 +14,7 @@
   display: block;
   font-size: 1.125rem;
   font-weight: var(--weight-semibold);
-  color: var(--color-blue);
+  color: var(--color-text-accent);
   margin-bottom: 1.125rem;
 }
 
