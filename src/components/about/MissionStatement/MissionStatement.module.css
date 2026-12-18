@@ -10,7 +10,7 @@
   position: absolute;
   top: 2.5rem;
   inset-inline-start: 3.25rem;
-  font: var(--weight-semibold) 7rem / 1 var(--font-heading);
+  font: var(--weight-medium) 7rem / 1 var(--font-heading);
   color: var(--color-text-accent);
 }
 
@@ -23,7 +23,7 @@
 
 .aim {
   margin-top: 1.75rem;
-  font: var(--weight-semibold) 1.75rem / 1.35 var(--font-heading);
+  font: var(--weight-medium) 1.75rem / 1.35 var(--font-heading);
   letter-spacing: -0.018em;
   color: var(--color-text-accent);
   text-wrap: balance;

@@ -46,7 +46,8 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
+  color: var(--color-heading);
   letter-spacing: var(--tracking-heading);
   word-spacing: var(--word-spacing-heading);
   text-wrap: balance;
@@ -87,6 +88,11 @@ select {
   color: inherit;
 }
 
+/* Focus lands on <main> from the skip link; it is not a control, so no ring */
+main:focus {
+  outline: none;
+}
+
 :is(a, button):focus-visible {
   outline: 0.1875rem solid var(--color-focus);
   outline-offset: 0.1875rem;
@@ -100,6 +106,38 @@ select {
 section {
   position: relative;
   scroll-margin-top: 4.5rem;
+}
+
+/* Headings on deep green bands keep the band's own text colour */
+[data-surface="inverse"] :is(h1, h2, h3) {
+  color: inherit;
+}
+
+/*
+ * A small uppercase label above a heading, led by a short gold rule, as on
+ * the reference sites. Used as <p className="eyebrow">.
+ */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.125rem;
+  font: var(--weight-semibold) var(--text-eyebrow) / 1.4 var(--font-body);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-text-accent);
+}
+
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--color-rule-accent);
+}
+
+[data-surface="inverse"] .eyebrow {
+  color: var(--color-sky);
 }
 
 /* Screen reader only */

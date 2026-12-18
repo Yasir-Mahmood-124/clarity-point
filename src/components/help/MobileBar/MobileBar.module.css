@@ -16,7 +16,7 @@
     padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
     background: var(--color-surface);
     box-shadow: var(--shadow-bottom-bar);
-    border-radius: 1.5rem 1.5rem 0 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
     transition:
       transform 0.22s,
       visibility 0.22s;
@@ -33,7 +33,7 @@
     justify-content: center;
     min-height: 3.25rem;
     padding: 0.375rem 0.625rem;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     font-weight: var(--weight-semibold);
     font-size: 1.03125rem;
     line-height: 1.2;
@@ -48,7 +48,7 @@
   }
 
   .quote:focus-visible {
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-control);
     outline-offset: 1px;
   }
 
@@ -61,7 +61,7 @@
     height: 3.5rem;
     padding: 0;
     border: 0;
-    border-radius: 1rem;
+    border-radius: var(--radius-card);
     background: none;
     color: var(--color-link);
     font: var(--weight-semibold) 0.8125rem / 1 var(--font-body);
@@ -73,7 +73,7 @@
   }
 
   .action:focus-visible {
-    border-radius: 1rem;
+    border-radius: var(--radius-card);
     outline-offset: -2px;
   }
 

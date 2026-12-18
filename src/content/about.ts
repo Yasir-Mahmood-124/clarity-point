@@ -33,7 +33,7 @@ export const aboutContent = {
   hero: {
     title: "About Clarity Point, a document clearing company in Dubai",
     lead: "Clarity Point Documents Clearing Services L.L.C. helps business owners, property owners and individuals follow up on UAE paperwork when they cannot attend every appointment.",
-    image: { key: "womanBrightTable", position: "62% 50%" } satisfies ImageRef,
+    image: { key: "dubaiBusinessDistrict", position: "35% 50%" } satisfies ImageRef,
   },
   overview: {
     title: "Company overview",
@@ -134,8 +134,8 @@ export const aboutContent = {
   },
   office: {
     title: "Based in Dubai, working with owners abroad",
-    text: "Our team works from Sheikh Zayed Road, Dubai, UAE. We arrange calls around your time zone and confirm every next step in writing.",
-    image: { key: "deskTulips", position: "30% 60%" } satisfies ImageRef,
+    text: "Our team works from Dubai Investment Park 1, Dubai, UAE. We arrange calls around your time zone and confirm every next step in writing.",
+    image: { key: "dubaiSkyscrapersHighway", position: "60% 60%" } satisfies ImageRef,
   },
   closing: {
     title: "Talk to the person who will follow up",

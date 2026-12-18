@@ -1,15 +1,29 @@
-/*
- * Show only the logo that suits the current theme (see lib/theme.ts).
- * !important: the sizing class passed in also sets display.
- */
-.forDark {
-  display: none !important;
+.logo {
+  display: block;
+  height: auto;
+  color: var(--color-logo);
+  overflow: visible;
 }
 
-:global(:root[data-theme="dark"]) .forLight {
-  display: none !important;
+.onInverse {
+  color: var(--color-logo-on-inverse);
 }
 
-:global(:root[data-theme="dark"]) .forDark {
-  display: block !important;
+.logo text {
+  fill: currentColor;
+}
+
+.arabic {
+  font-family: var(--font-logo-arabic);
+  font-weight: var(--weight-medium);
+}
+
+.name {
+  font-family: var(--font-logo);
+  font-weight: var(--weight-regular);
+}
+
+.line {
+  font-family: var(--font-logo);
+  font-weight: var(--weight-medium);
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import { CtaButton } from "@/components/help/CtaButton";
-import { FileRoute } from "@/components/file-route/FileRoute";
 import { InverseBand } from "@/components/page/InverseBand/InverseBand";
 import { PageHero } from "@/components/page/PageHero/PageHero";
 import { PageSection } from "@/components/page/PageSection/PageSection";
@@ -13,7 +12,7 @@ import { PointsList } from "@/components/ui/PointsList/PointsList";
 import { routes } from "@/config/routes";
 import { categoryForService } from "@/content/catalogue";
 import type { Service } from "@/content/services";
-import { heroCtaMarker } from "@/lib/file-route/markers";
+import { heroCtaMarker } from "@/lib/hero-cta";
 
 import { CategoryServices } from "../CategoryServices/CategoryServices";
 import { OtherServices } from "../OtherServices/OtherServices";
@@ -37,7 +36,7 @@ export function ServicePage({ service }: { service: Service }) {
   const category = categoryForService(service.id);
 
   return (
-    <FileRoute variant="page">
+    <>
       <PageHero
         title={page.title}
         lead={page.lead}
@@ -70,11 +69,11 @@ export function ServicePage({ service }: { service: Service }) {
 
       <ServiceDocsSection docs={page.docs} />
 
-      <FaqSection title={page.faqTitle} items={page.faqs} withStation />
+      <FaqSection title={page.faqTitle} items={page.faqs} />
 
       <OtherServices current={service.id} />
 
-      <ClosingSection variant="page" ctas={ctas} />
-    </FileRoute>
+      <ClosingSection ctas={ctas} />
+    </>
   );
 }

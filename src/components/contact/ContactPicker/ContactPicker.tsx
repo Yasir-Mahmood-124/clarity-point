@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/Button/Button";
 import { Container } from "@/components/ui/Container/Container";
 import { contactHref } from "@/config/routes";
 import { contactContent } from "@/content/contact";
-import { heroCtaMarker } from "@/lib/file-route/markers";
+import { heroCtaMarker } from "@/lib/hero-cta";
 
 import styles from "./ContactPicker.module.css";
 

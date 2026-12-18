@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container/Container";
-import { Station } from "@/components/ui/Station/Station";
 import { cx } from "@/lib/cx";
 
 import styles from "./PageSection.module.css";
@@ -7,8 +6,8 @@ import styles from "./PageSection.module.css";
 interface PageSectionProps {
   /** The section heading. Leave out when the children supply their own. */
   title?: string;
-  /** Put a point of the file line beside the heading. */
-  withStation?: boolean;
+  /** A small uppercase label above the heading. */
+  label?: string;
   /**
    * split: heading (and any `aside`) on the left, children on the right.
    * stack: heading above the children.
@@ -26,7 +25,7 @@ interface PageSectionProps {
 /** A standard inner-page section. */
 export function PageSection({
   title,
-  withStation = true,
+  label,
   layout = "stack",
   aside,
   spacedTop = false,
@@ -36,7 +35,7 @@ export function PageSection({
 }: PageSectionProps) {
   const heading = title && (
     <>
-      {withStation && <Station alignToHeading />}
+      {label && <p className="eyebrow">{label}</p>}
       <h2>{title}</h2>
     </>
   );

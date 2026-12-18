@@ -1,6 +1,5 @@
-import Image from "next/image";
 
-import { brandImages } from "@/content/images";
+import { BrandMonogram } from "@/components/ui/BrandMonogram/BrandMonogram";
 import { cx } from "@/lib/cx";
 
 import styles from "./EnquiryPreview.module.css";
@@ -31,7 +30,7 @@ export function EnquiryPreview({ labels, request, service, about, replyTo, steps
         {[1, 2, 3, 4].map((step) => (
           <i key={step} className={cx(step <= steps && styles.reached)} />
         ))}
-        <Image className={styles.mark} src={brandImages.mark.src} alt="" sizes="38px" />
+        <BrandMonogram className={styles.mark} />
       </div>
       <dl className={styles.list}>
         <Row label={labels.request} value={request} width="0%" />

@@ -12,13 +12,14 @@ import {
   type EnquiryField,
   type EnquiryValues,
 } from "@/lib/enquiry/schema";
-import { submitEnquiry } from "@/lib/enquiry/submit-enquiry";
+import { sendEnquiry } from "@/lib/enquiry/client";
+import { HONEYPOT_FIELD } from "@/lib/enquiry/result";
 
 export type EnquiryStatus = "editing" | "sending" | "failed" | "sent";
 
 /**
  * State for the enquiry desk: values, errors shown after a submit attempt,
- * progress for the file line, and sending through the server action.
+ * progress for the file line, and sending to the contact API.
  */
 export function useEnquiryForm(formRef: React.RefObject<HTMLFormElement | null>) {
   const [values, setValues] = useState<EnquiryValues>(() => emptyEnquiry());
@@ -63,7 +64,8 @@ export function useEnquiryForm(formRef: React.RefObject<HTMLFormElement | null>)
     setStatus("sending");
     startTransition(async () => {
       try {
-        const result = await submitEnquiry(values);
+        const honeypot = formRef.current?.querySelector<HTMLInputElement>(`[name="${HONEYPOT_FIELD}"]`)?.value ?? "";
+        const result = await sendEnquiry(values, honeypot);
         if (result.status === "invalid") {
           setErrors(result.errors);
           setStatus("editing");
@@ -71,9 +73,6 @@ export function useEnquiryForm(formRef: React.RefObject<HTMLFormElement | null>)
         } else {
           setStatus(result.status);
         }
-      } catch {
-        // The network or server failed before an answer came back
-        setStatus("failed");
       } finally {
         sending.current = false;
       }

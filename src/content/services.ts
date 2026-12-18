@@ -78,19 +78,19 @@ export const services: Service[] = [
     shortName: "Company files",
     href: routes.company,
     card: {
-      image: { key: "handWritingPaper", position: "50% 50%" },
+      image: { key: "signingDocument", position: "50% 50%" },
       question: "Is a licence renewal due, or an application stuck?",
       answer: "We review your file, list what is missing and follow up.",
       linkLabel: "See company support",
     },
-    thumbnail: "handWritingPaper",
+    thumbnail: "signingDocument",
     page: {
       metaTitle: "Trade licence renewal and company file support in Dubai",
       metaDescription:
         "If your Dubai licence renewal is close or an application has stopped moving, we find out what is holding it up. You receive a written list of open items and can keep your existing provider.",
       title: "Trade licence renewal and company file support in Dubai",
       lead: "If your Dubai licence renewal is close or an application has stopped moving, we find out what is holding it up. You receive a written list of open items and can keep your existing provider.",
-      image: { key: "calendarPages", position: "62% 50%" },
+      image: { key: "signingDocument", position: "50% 50%" },
       primaryCta: { label: "Discuss my company file", href: contactHref("consult", "company") },
       secondaryCta: quoteCta("company"),
       whoFor: [
@@ -144,19 +144,19 @@ export const services: Service[] = [
     shortName: "Property",
     href: routes.property,
     card: {
-      image: { key: "villaPoolPalm", position: "38% 50%" },
+      image: { key: "houseKeysEntrance", position: "30% 40%" },
       question: "Have you received a handover notice or tenancy request?",
       answer: "We list the documents and check whether you need to attend.",
       linkLabel: "See property support",
     },
-    thumbnail: "villaPoolPalm",
+    thumbnail: "houseKeysEntrance",
     page: {
       metaTitle: "Dubai property paperwork for overseas owners",
       metaDescription:
         "When a handover notice or tenancy request arrives and you are abroad, we help you understand what it asks for. We list the documents, confirm whether you need to attend and summarise the reply.",
       title: "Dubai property paperwork for overseas owners",
       lead: "When a handover notice or tenancy request arrives and you are abroad, we help you understand what it asks for. We list the documents, confirm whether you need to attend and summarise the reply.",
-      image: { key: "villaGardenPool", position: "50% 60%" },
+      image: { key: "houseKeysEntrance", position: "30% 40%" },
       primaryCta: { label: "Discuss my property paperwork", href: contactHref("consult", "property") },
       secondaryCta: quoteCta("property"),
       whoFor: [
@@ -208,19 +208,19 @@ export const services: Service[] = [
     shortName: "Residency",
     href: routes.residency,
     card: {
-      image: { key: "womanSofaLaptop", position: "70% 50%" },
+      image: { key: "passportVisaStamps", position: "50% 50%" },
       question: "Are you applying or renewing from abroad?",
       answer: "We organise your papers and flag the steps that may need you in person.",
       linkLabel: "See residency support",
     },
-    thumbnail: "womanSofaLaptop",
+    thumbnail: "passportVisaStamps",
     page: {
       metaTitle: "UAE residency document support from abroad",
       metaDescription:
         "We organise the paperwork for a UAE residence application or renewal while you are outside the country. Your checklist separates what you can prepare now from what the authority still needs to confirm.",
       title: "UAE residency document support from abroad",
       lead: "We organise the paperwork for a UAE residence application or renewal while you are outside the country. Your checklist separates what you can prepare now from what the authority still needs to confirm.",
-      image: { key: "travellerBySea", position: "50% 60%" },
+      image: { key: "passportVisaStamps", position: "50% 50%" },
       primaryCta: { label: "Discuss my residency documents", href: contactHref("consult", "residency") },
       secondaryCta: quoteCta("residency"),
       whoFor: [
@@ -272,19 +272,19 @@ export const services: Service[] = [
     shortName: "Individual documents",
     href: routes.individual,
     card: {
-      image: { key: "notebookBesideLaptop", position: "45% 50%" },
+      image: { key: "stampLegalDocument", position: "60% 50%" },
       question: "Do you need typing, formatting or translation?",
       answer: "Send the details and get the cost in writing.",
       linkLabel: "See document support",
     },
-    thumbnail: "notebookBesideLaptop",
+    thumbnail: "stampLegalDocument",
     page: {
       metaTitle: "Document typing, formatting and translation coordination in Dubai",
       metaDescription:
         "Send us the language, page count and deadline. We confirm the output, any specialist needed and the cost in writing before you share your files.",
       title: "Document typing, formatting and translation coordination in Dubai",
       lead: "Send us the language, page count and deadline. We confirm the output, any specialist needed and the cost in writing before you share your files.",
-      image: { key: "notesWhiteLaptop", position: "70% 60%" },
+      image: { key: "stampLegalDocument", position: "60% 50%" },
       primaryCta: { label: "Get a document quote", href: contactHref("quote", "individual") },
       secondaryCta: { label: "Chat on WhatsApp", action: "whatsapp" },
       whoFor: [

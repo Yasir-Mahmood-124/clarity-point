@@ -1,6 +1,5 @@
 import { Container } from "@/components/ui/Container/Container";
 import { Photo } from "@/components/ui/Photo/Photo";
-import { Station } from "@/components/ui/Station/Station";
 import type { ImageRef } from "@/content/services";
 import { cx } from "@/lib/cx";
 
@@ -14,8 +13,6 @@ interface PageHeroProps {
   breadcrumb?: readonly Crumb[];
   /** Buttons under the lead. Mark them with heroCtaMarker. */
   actions?: React.ReactNode;
-  /** Put the first point of the file line beside the title. */
-  withStation?: boolean;
   /** A shorter photo and even gutters on phones (contact page). */
   compact?: boolean;
 }
@@ -27,7 +24,6 @@ export function PageHero({
   image,
   breadcrumb,
   actions,
-  withStation = true,
   compact = false,
 }: PageHeroProps) {
   return (
@@ -35,7 +31,6 @@ export function PageHero({
       <Container className={styles.inner} mobileGutter={compact ? "even" : "default"}>
         <div className={styles.text}>
           {breadcrumb && <Breadcrumb items={breadcrumb} />}
-          {withStation && <Station alignToHeading />}
           <h1 className={styles.title}>{title}</h1>
           <p className={styles.lead}>{lead}</p>
           {actions}

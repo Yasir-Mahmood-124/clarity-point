@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { HERO_CTA_SELECTOR } from "@/lib/file-route/markers";
+import { HERO_CTA_SELECTOR } from "@/lib/hero-cta";
 
 /** Pages shorter than this share of the viewport show the bar at once. */
 const SHORT_PAGE_RATIO = 0.65;

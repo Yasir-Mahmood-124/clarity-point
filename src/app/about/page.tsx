@@ -7,7 +7,6 @@ import { LicenceDetails } from "@/components/about/LicenceDetails/LicenceDetails
 import { MissionStatement } from "@/components/about/MissionStatement/MissionStatement";
 import { ReasonsGrid } from "@/components/about/ReasonsGrid/ReasonsGrid";
 import { ValuesList } from "@/components/about/ValuesList/ValuesList";
-import { FileRoute } from "@/components/file-route/FileRoute";
 import { BigText } from "@/components/page/BigText/BigText";
 import { InverseBand } from "@/components/page/InverseBand/InverseBand";
 import { MediaSplit } from "@/components/page/MediaSplit/MediaSplit";
@@ -16,13 +15,11 @@ import { PageSection } from "@/components/page/PageSection/PageSection";
 import { Panel, PanelColumns } from "@/components/page/Panel/Panel";
 import { ClosingSection } from "@/components/sections/ClosingSection/ClosingSection";
 import { PartnersList } from "@/components/sections/PartnersList/PartnersList";
-import { buttonClassName } from "@/components/ui/Button/Button";
 import { Photo } from "@/components/ui/Photo/Photo";
 import { PointsList } from "@/components/ui/PointsList/PointsList";
 import { routes } from "@/config/routes";
-import { siteConfig } from "@/config/site";
 import { aboutContent as content } from "@/content/about";
-import { primaryCtas, verifyLicenceLabel } from "@/content/common";
+import { primaryCtas } from "@/content/common";
 import { partnersContent } from "@/content/partners";
 
 import styles from "./about.module.css";
@@ -35,7 +32,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <FileRoute variant="page">
+    <>
       <PageHero title={content.hero.title} lead={content.hero.lead} image={content.hero.image} />
 
       <PageSection
@@ -86,9 +83,6 @@ export default function AboutPage() {
         aside={
           <>
             <h2>{content.licence.title}</h2>
-            <a className={buttonClassName({ variant: "light" }, styles.verify)} href={siteConfig.licence.verifyUrl}>
-              {verifyLicenceLabel}
-            </a>
           </>
         }
       >
@@ -117,7 +111,7 @@ export default function AboutPage() {
         <BigText tone="muted">{content.office.text}</BigText>
       </MediaSplit>
 
-      <ClosingSection variant="page" title={content.closing.title} text={null} ctas={[primaryCtas.consult]} />
-    </FileRoute>
+      <ClosingSection title={content.closing.title} text={null} ctas={[primaryCtas.consult]} />
+    </>
   );
 }

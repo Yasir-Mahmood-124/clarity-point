@@ -1,7 +1,8 @@
 /**
- * Business details used across the site. Contact details, office, tagline
- * and experience come from the client's company profile (the source of
- * truth). Values marked TODO still need real details before launch.
+ * Business details used across the site. The tagline and experience come
+ * from the client's company profile. Phone, email and office area were
+ * confirmed by the client in December 2026 and replace the profile's.
+ * Values marked TODO still need real details before launch.
  */
 
 export const siteConfig = {
@@ -14,30 +15,31 @@ export const siteConfig = {
   yearsOfExperience: 17,
 
   // TODO(launch): production origin, used for canonical URLs and Open Graph.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // An empty value counts as unset, so a blank line in .env cannot break URLs.
+  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
 
+  /** Shown only in the footer, at the client's request. */
   licence: {
     tradeLicence: "1434162",
     dul: "DY9907",
-    // TODO(launch): link to the official licence verification page.
-    verifyUrl: "#",
   },
 
   /** One mobile number serves calls and WhatsApp; one address serves all email. */
   contact: {
-    phone: { display: "+971 50 786 4289", href: "tel:+971507864289" },
-    whatsapp: { display: "+971 50 786 4289", number: "971507864289" },
-    email: { display: "iemail786@icloud.com", href: "mailto:iemail786@icloud.com" },
-    privacyEmail: { display: "iemail786@icloud.com", href: "mailto:iemail786@icloud.com" },
+    phone: { display: "+971 55 786 4289", href: "tel:+971557864289" },
+    whatsapp: { display: "+971 55 786 4289", number: "971557864289" },
+    email: { display: "contact@claritypoint.ae", href: "mailto:contact@claritypoint.ae" },
+    privacyEmail: { display: "contact@claritypoint.ae", href: "mailto:contact@claritypoint.ae" },
   },
 
+  /**
+   * The client asked for the area only: no street address, map pin or
+   * directions link. Visits are by appointment.
+   */
   office: {
-    area: "Sheikh Zayed Road, Dubai, UAE",
-    lines: ["Office 1, Sheikh Rashid Building,", "Sheikh Zayed Road, Dubai, UAE"],
-    copyText:
-      "Clarity Point Documents Clearing Services L.L.C., Office 1, Sheikh Rashid Building, Sheikh Zayed Road, Dubai, UAE",
-    directionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Sheikh+Rashid+Building+Sheikh+Zayed+Road+Dubai",
+    area: "Dubai Investment Park 1, Dubai, UAE",
+    lines: ["Dubai Investment Park 1", "Dubai, UAE"],
+    copyText: "Clarity Point Documents Clearing Services L.L.C., Dubai Investment Park 1, Dubai, UAE",
   },
 
   hours: {

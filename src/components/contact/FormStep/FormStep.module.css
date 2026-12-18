@@ -85,7 +85,7 @@
   display: block;
   padding: 0;
   margin: 0 0 0.25rem;
-  font: var(--weight-semibold) 1.3125rem / 1.4 var(--font-heading);
+  font: var(--weight-medium) 1.3125rem / 1.4 var(--font-heading);
   letter-spacing: -0.014em;
 }
 

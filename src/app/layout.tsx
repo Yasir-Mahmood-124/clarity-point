@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, IBM_Plex_Sans_Arabic, Plus_Jakarta_Sans } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Inter, Jost, Reem_Kufi } from "next/font/google";
 
 import { HelpDock } from "@/components/help/HelpDock/HelpDock";
 import { HelpPanel } from "@/components/help/HelpPanel/HelpPanel";
 import { HelpProvider } from "@/components/help/HelpProvider";
 import { MobileBar } from "@/components/help/MobileBar/MobileBar";
+import { DisclaimerNotice } from "@/components/layout/DisclaimerNotice/DisclaimerNotice";
 import { SiteFooter } from "@/components/layout/SiteFooter/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader/SiteHeader";
 import { MAIN_CONTENT_ID, SkipLink } from "@/components/layout/SkipLink/SkipLink";
@@ -16,17 +17,26 @@ import { browserThemeColor } from "@/styles/browser-theme";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+/* Headings and the logo's English lettering */
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
-  weight: "600",
+  // Variable font: every weight is real, none is synthesised
+  display: "swap",
+});
+
+/* The kufic Arabic name in the logo */
+const reemKufi = Reem_Kufi({
+  variable: "--font-reem-kufi",
+  subsets: ["arabic"],
+  weight: "500",
   display: "swap",
 });
 
@@ -66,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cx(figtree.variable, jakarta.variable, plexArabic.variable)}
+      className={cx(inter.variable, jost.variable, reemKufi.variable, plexArabic.variable)}
       {...{ [THEME_ATTRIBUTE]: SERVER_THEME }}
       // The head script sets the saved theme before React hydrates
       suppressHydrationWarning
@@ -77,8 +87,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <HelpProvider>
           <SkipLink />
+          {/* Early in the tab order, so keyboard users meet it first */}
+          <DisclaimerNotice />
           <SiteHeader />
-          <main id={MAIN_CONTENT_ID}>{children}</main>
+          {/* tabIndex lets the skip link and the notice move focus here */}
+          <main id={MAIN_CONTENT_ID} tabIndex={-1}>
+            {children}
+          </main>
           <SiteFooter />
           <HelpDock />
           <MobileBar />

@@ -23,16 +23,17 @@ npm run dev      # http://localhost:3000
 
 ## Environment variables
 
-Create `.env.local` (never commit it):
+Copy [`.env.example`](.env.example) to `.env.local` (never commit it) and fill in:
 
-```bash
-# Public origin of the site, used for canonical URLs and Open Graph images
-NEXT_PUBLIC_SITE_URL=https://www.example.com
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public origin, used for canonical URLs and Open Graph images |
+| `RESEND_API_KEY` | Resend key for contact form email (required for the form to send) |
+| `RESEND_API_KEY_2`, `RESEND_API_KEY_3` ... | Optional fallback keys, tried in order when a key cannot send |
+| `ENQUIRY_TO_EMAIL` | Inbox(es) that receive enquiries, comma-separated. Default: the testing inbox in `src/lib/enquiry/config.ts` |
+| `ENQUIRY_FROM_EMAIL` | Sender. Default: Resend's test sender `onboarding@resend.dev` |
 
-# Server-only. Endpoint that receives contact form enquiries as JSON (POST).
-# Without it the form reports "not sent" on purpose, so no enquiry is lost silently.
-ENQUIRY_WEBHOOK_URL=https://hooks.example.com/enquiry
-```
+Without any Resend key the form reports "not sent" on purpose, so no enquiry is lost silently.
 
 ## Pages
 
@@ -67,7 +68,7 @@ src/
     home/ about/ services/ how/ contact/ legal/   Page-specific components
   content/        All site copy, one file per page or topic
   config/         Business details (site.ts) and routes/navigation (routes.ts)
-  lib/            Logic without UI: enquiry validation and server action, Ask knowledge base, geometry...
+  lib/            Logic without UI: enquiry validation and email, Resend client, Ask knowledge base...
   hooks/          Client hooks (media queries, office hours, page visibility...)
   styles/         tokens.css (the theme) and base.css (global element styles)
   assets/images/  Photos, team portraits and brand marks (imported through next/image)
@@ -91,18 +92,18 @@ src/
 
 ## Backends
 
-- **Contact form**: validated in the browser and again on the server (`src/lib/enquiry/`). The server action posts the enquiry as JSON to `ENQUIRY_WEBHOOK_URL` with a 10 second timeout.
-- **Ask assistant**: `/api/ask` answers from the site's own FAQs and service pages (`src/lib/assistant/knowledge.ts`). It refuses messages that look like passport or ID numbers and hands off to the team when it has no answer. It can be replaced by an AI backend behind the same API without changing the widget.
+- **Contact form**: the form posts JSON to `POST /api/contact` (`src/app/api/contact/route.ts`). The route accepts same-origin requests only, limits body size and requests per visitor (5 per 10 minutes, in memory), drops submissions that fill the hidden honeypot field, sanitises and validates again (`src/lib/enquiry/`), then emails the team through the Resend REST API (`src/lib/email/resend.ts`). Keys are tried in order: a key that hits a rate limit or quota (429), is invalid or restricted (401/403), or meets a Resend error (5xx, timeout after 10 s) hands over to the next; a malformed message (400/422) is not retried. The visitor's email is the reply-to address. Answers: `200 {status:"sent"}`, `422 {status:"invalid", errors}`, otherwise `{status:"failed"}` with 400/403/413/415/429/502/503. Enquiry contents are never logged.
+- **Ask assistant**: `/api/ask` answers with a Groq model (`GROQ_API_KEY`, `_2` ... `_10`; default model `openai/gpt-oss-120b`, fallback `openai/gpt-oss-20b`). Its knowledge is built from the same content files the pages render (`src/lib/assistant/site-knowledge.ts`), so editing the site's content updates the assistant too. Its rules are in `src/lib/assistant/prompt.ts`: answer only from that knowledge, never quote prices or promise approvals, decline unrelated questions politely, and hand over to WhatsApp when it has no answer. Each key is tried with each model; if none works (or no key is set) it falls back to matching the site's FAQs (`src/lib/assistant/knowledge.ts`). It sends the last few turns for follow-up questions, limits each visitor to 20 questions per 10 minutes, and refuses messages that look like passport or ID numbers. Questions are not logged.
 - **WhatsApp**: builds a pre-filled message and opens a `wa.me` link; no backend.
 
 ## Before launch
 
 Search the code for `TODO(launch)`. Outstanding items:
 
-1. Set `ENQUIRY_WEBHOOK_URL` (form delivery) and `NEXT_PUBLIC_SITE_URL` (production domain).
-2. Add the official licence verification URL and the social profile URLs.
+1. Set `RESEND_API_KEY` (plus fallbacks) and `NEXT_PUBLIC_SITE_URL` (production domain). Verify claritypoint.ae in Resend, then set `ENQUIRY_FROM_EMAIL` to an address on it and `ENQUIRY_TO_EMAIL` to contact@claritypoint.ae (enquiries currently go to a testing inbox).
+2. Add the social profile URLs.
 
-Phone/WhatsApp (+971 50 786 4289), email and the office address (Office 1, Sheikh Rashid Building, Sheikh Zayed Road) come from the company profile.
+Phone/WhatsApp (+971 55 786 4289), email (contact@claritypoint.ae) and the office area (Dubai Investment Park 1) were confirmed by the client in December 2026 and replace the company profile's. At the client's request the site shows the area only (no street address, map or directions), and the trade licence appears only in the footer, with no verification link.
 
 ## Deployment
 

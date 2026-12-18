@@ -12,6 +12,33 @@ import shared from "../shared/panelShared.module.css";
 import styles from "./AskChat.module.css";
 import { useAssistantChat, type ChatMessage } from "./useAssistantChat";
 
+/** An answer's lines as paragraphs, with "- " lines grouped into a list. */
+function AnswerText({ text }: { text: string }) {
+  const blocks: Array<{ kind: "p"; text: string } | { kind: "ul"; items: string[] }> = [];
+  for (const raw of text.split(/\n+/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const item = /^[-*\u2022]\s+(.*)$/.exec(line)?.[1];
+    const last = blocks[blocks.length - 1];
+    if (item === undefined) blocks.push({ kind: "p", text: line });
+    else if (last?.kind === "ul") last.items.push(item);
+    else blocks.push({ kind: "ul", items: [item] });
+  }
+  return blocks.map((block, index) =>
+    block.kind === "p" ? (
+      <p key={index} className={index > 0 ? styles.next : undefined}>
+        {block.text}
+      </p>
+    ) : (
+      <ul key={index} className={cx(styles.list, index > 0 && styles.next)}>
+        {block.items.map((item, itemIndex) => (
+          <li key={itemIndex}>{item}</li>
+        ))}
+      </ul>
+    ),
+  );
+}
+
 interface AskChatProps {
   inputRef: RefObject<HTMLTextAreaElement | null>;
   onOpenWhatsApp: () => void;
@@ -94,8 +121,8 @@ export function AskChat({ inputRef, onOpenWhatsApp, onFollowLink }: AskChatProps
             </div>
           ) : (
             <div key={message.id} className={cx(styles.message, styles.assistant)}>
-              <p>{message.text}</p>
-              {message.kind === "answer" && (
+              <AnswerText text={message.text} />
+              {message.kind === "answer" && message.source && (
                 <Link className={styles.source} href={message.source.href} onClick={onFollowLink}>
                   {message.source.label}
                 </Link>

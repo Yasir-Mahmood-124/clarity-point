@@ -3,7 +3,7 @@ import { looksSensitive } from "@/lib/privacy";
 
 /**
  * The enquiry form's data and rules. Shared by the browser (instant feedback)
- * and the server action (the check that counts).
+ * and the contact API (the check that counts).
  */
 
 export interface EnquiryValues {

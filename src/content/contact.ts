@@ -20,7 +20,7 @@ export const contactContent = {
   hero: {
     title: "Contact our document clearing team in Dubai",
     lead: "Tell us what is open and when it is due. We aim to reply within one business day, Dubai time.",
-    image: { key: "manCafeLaptop", position: "40% 50%" } satisfies ImageRef,
+    image: { key: "sheikhZayedRoadTowers", position: "60% 40%" } satisfies ImageRef,
   },
   picker: [
     {
@@ -46,10 +46,10 @@ export const contactContent = {
     } satisfies Record<EnquiryMode, string>,
     serviceLegend: "Which service do you need?",
     services: [
-      { id: "company", label: "Company files", thumbnail: "handWritingPaper" },
-      { id: "property", label: "Property", thumbnail: "villaPoolPalm" },
-      { id: "residency", label: "Residency", thumbnail: "womanSofaLaptop" },
-      { id: "individual", label: "Individual documents", thumbnail: "notebookBesideLaptop" },
+      { id: "company", label: "Company files", thumbnail: "signingDocument" },
+      { id: "property", label: "Property", thumbnail: "houseKeysEntrance" },
+      { id: "residency", label: "Residency", thumbnail: "passportVisaStamps" },
+      { id: "individual", label: "Individual documents", thumbnail: "stampLegalDocument" },
       // The profile's categories without a page of their own.
       ...additionalServices.map((category) => ({
         id: category.enquiryService,
@@ -92,9 +92,7 @@ export const contactContent = {
   office: {
     title: "Our Dubai office",
     note: "Please arrange a time before you visit.",
-    directions: "Get directions",
     copy: "Copy address",
     copied: "Copied",
-    pinAlt: "Our office on the map",
   },
 };

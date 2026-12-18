@@ -1,6 +1,5 @@
 .band {
   position: relative;
-  margin-inline: 1.5rem;
   background: var(--color-surface-inverse);
   color: var(--color-on-inverse);
   border-radius: var(--radius-band);
@@ -27,8 +26,6 @@
 
 @media (max-width: 1023px) {
   .band {
-    margin-inline: 0;
-    border-radius: var(--radius-band-tablet);
   }
 
   .band .inner {

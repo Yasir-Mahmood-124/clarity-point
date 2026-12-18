@@ -13,7 +13,7 @@
   min-height: 5rem;
   margin: 0;
   padding: 0.5625rem 1.25rem 0.5625rem 0.5625rem;
-  border-radius: 1.5rem;
+  border-radius: var(--radius-card);
   background: var(--color-surface-raised);
   cursor: pointer;
   line-height: 1.3;
@@ -43,7 +43,7 @@
   flex: none;
   width: 3.875rem;
   height: 3.875rem;
-  border-radius: 1.0625rem 1.0625rem 1.0625rem 0.25rem;
+  border-radius: var(--radius-card);
 }
 
 /* Stands in for a thumbnail on services without a photo */
@@ -53,7 +53,7 @@
   place-items: center;
   width: 3.875rem;
   height: 3.875rem;
-  border-radius: 1.0625rem 1.0625rem 1.0625rem 0.25rem;
+  border-radius: var(--radius-card);
   background: var(--color-surface-soft);
   color: var(--color-text-accent);
   transition: transform 0.5s var(--ease-out);
@@ -164,6 +164,6 @@
   .iconTile {
     width: 3.375rem;
     height: 3.375rem;
-    border-radius: 0.9375rem 0.9375rem 0.9375rem 0.25rem;
+    border-radius: var(--radius-card);
   }
 }

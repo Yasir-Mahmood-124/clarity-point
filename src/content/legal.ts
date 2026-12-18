@@ -102,6 +102,17 @@ export const disclaimer: LegalPage = {
   ],
 };
 
+/**
+ * The notice shown on a visitor's first visit: the disclaimer page's opening
+ * sentence, word for word, with a link to the full text.
+ */
+export const disclaimerNotice = {
+  title: disclaimer.title,
+  text: disclaimer.sections[0]?.paragraphs[0] ?? "",
+  readMore: "Read the full disclaimer",
+  accept: "Accept and continue",
+};
+
 /** The page's opening paragraph doubles as its meta description. */
 export const legalDescription = (page: LegalPage) =>
   (page.sections[0]?.paragraphs[0] ?? "").replace(PRIVACY_EMAIL_TOKEN, "us");

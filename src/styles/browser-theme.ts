@@ -5,5 +5,5 @@
  */
 export const browserThemeColor = {
   light: "#ffffff",
-  dark: "#0b1322",
+  dark: "#0c1512",
 } as const;

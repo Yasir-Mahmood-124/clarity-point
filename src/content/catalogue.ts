@@ -54,7 +54,7 @@ export const serviceCategories: readonly ServiceCategory[] = [
     name: "Registration Services",
     shortName: "Registration",
     icon: "building",
-    image: { key: "calendarPages", position: "60% 60%" },
+    image: { key: "signingDocument", position: "50% 50%" },
     page: "company",
     enquiryService: "company",
     items: [
@@ -70,7 +70,7 @@ export const serviceCategories: readonly ServiceCategory[] = [
     name: "Visa Services",
     shortName: "Visas",
     icon: "passport",
-    image: { key: "travellerBySea", position: "50% 70%" },
+    image: { key: "passportVisaStamps", position: "50% 50%" },
     page: "residency",
     enquiryService: "residency",
     items: [
@@ -84,7 +84,7 @@ export const serviceCategories: readonly ServiceCategory[] = [
     name: "Real Estate Services",
     shortName: "Real estate",
     icon: "home",
-    image: { key: "villaGardenPool", position: "50% 55%" },
+    image: { key: "houseKeysEntrance", position: "30% 40%" },
     page: "property",
     enquiryService: "property",
     items: ["Tenancy Contracts and Ejari"],
@@ -141,7 +141,7 @@ export const serviceCategories: readonly ServiceCategory[] = [
     name: "Attestation & Translation Services",
     shortName: "Attestation & translation",
     icon: "stamp",
-    image: { key: "notesWhiteLaptop", position: "60% 60%" },
+    image: { key: "stampLegalDocument", position: "60% 50%" },
     page: "individual",
     enquiryService: "individual",
     items: [

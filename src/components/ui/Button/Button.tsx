@@ -5,7 +5,7 @@ import { cx } from "@/lib/cx";
 
 import styles from "./Button.module.css";
 
-export type ButtonVariant = "primary" | "secondary" | "secondaryOnTint" | "light";
+export type ButtonVariant = "primary" | "secondary" | "secondaryOnTint" | "light" | "outlineLight";
 export type ButtonSize = "default" | "compact";
 
 interface StyleProps {

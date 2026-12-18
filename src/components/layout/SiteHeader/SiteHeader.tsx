@@ -9,7 +9,7 @@ import styles from "./SiteHeader.module.css";
 export function SiteHeader() {
   const logo = (
     <Link className={styles.logo} href={routes.home} aria-label="Clarity Point, home">
-      <BrandLogo className={styles.logoImage} sizes="153px" />
+      <BrandLogo className={styles.logoImage} />
     </Link>
   );
 

@@ -3,7 +3,8 @@
 .dock {
   position: fixed;
   z-index: var(--z-dock);
-  bottom: 1.75rem;
+  /* --notice-offset: height of the disclaimer bar while it shows */
+  bottom: calc(1.75rem + var(--notice-offset, 0px));
   inset-inline-end: var(--dock-inset);
   display: grid;
   gap: 0.75rem;
@@ -87,7 +88,7 @@
   align-items: center;
   height: 2rem;
   padding: 0 0.6875rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
   background: var(--color-surface-raised);
   color: var(--color-text);
   font: var(--weight-semibold) 0.90625rem / 1 var(--font-body);

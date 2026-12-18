@@ -25,7 +25,7 @@
   }
 }
 
-/* The desk and the map run almost edge to edge on phones */
+/* The desk and the office panel run almost edge to edge on phones */
 @media (max-width: 699px) {
   .enquiryInner.enquiryInner,
   .officeInner.officeInner {

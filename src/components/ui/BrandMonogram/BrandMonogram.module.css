@@ -1,0 +1,13 @@
+.monogram {
+  display: block;
+}
+
+.tile {
+  fill: var(--color-surface-inverse);
+}
+
+.stroke {
+  fill: none;
+  stroke: var(--color-logo-on-inverse);
+  stroke-width: 4;
+}
