@@ -13,8 +13,8 @@
 
 .lead {
   max-width: 40rem;
-  font: var(--weight-semibold) 1.5rem / 1.4 var(--font-heading);
-  letter-spacing: -0.014em;
+  font: var(--weight-medium) 1.5rem / 1.4 var(--font-heading);
+  color: var(--color-heading);
   text-wrap: balance;
 }
 

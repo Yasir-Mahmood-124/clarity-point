@@ -16,7 +16,7 @@
 }
 
 .list b {
-  font: var(--weight-semibold) 2rem / 1.2 var(--font-heading);
+  font: var(--weight-medium) 2rem / 1.2 var(--font-heading);
   letter-spacing: -0.022em;
 }
 

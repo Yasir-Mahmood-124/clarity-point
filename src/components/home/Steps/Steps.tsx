@@ -3,17 +3,17 @@ import { Container } from "@/components/ui/Container/Container";
 import { StepNode } from "@/components/ui/StepNode/StepNode";
 import { routes } from "@/config/routes";
 import { homeContent } from "@/content/home";
-import { routeMarker } from "@/lib/file-route/markers";
 
 import styles from "./Steps.module.css";
 
-/** Navy band: the three steps, which the file line weaves through. */
+/** Gradient band: the three steps, side by side. */
 export function Steps() {
   const { steps } = homeContent;
 
   return (
-    <section className={styles.band} data-surface="inverse" {...routeMarker.navy}>
+    <section className={styles.band} data-surface="inverse">
       <Container variant="inverse" className={styles.inner}>
+        <p className="eyebrow">{steps.label}</p>
         <h2>{steps.title}</h2>
         <ol className={styles.list}>
           {steps.items.map((step, index) => (

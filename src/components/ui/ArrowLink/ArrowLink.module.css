@@ -1,4 +1,4 @@
-/* A link that ends in a short stretch of the file line and its point */
+/* A link that ends in a fine arrow, which lengthens on hover */
 .link {
   display: inline-flex;
   align-items: center;
@@ -29,12 +29,17 @@
 .arrow::after {
   content: "";
   position: absolute;
-  inset-inline-end: -0.25rem;
-  top: -0.1875rem;
+  inset-inline-end: 0;
+  top: -0.25rem;
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: var(--radius-round);
-  background: currentColor;
+  border-top: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+[dir="rtl"] .arrow::after {
+  transform: rotate(-45deg);
 }
 
 .link:hover .arrow,

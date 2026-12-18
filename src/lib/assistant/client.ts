@@ -1,12 +1,20 @@
-import type { AskErrorBody, AssistantReply } from "./types";
+import { ASK_ENDPOINT, type AskErrorBody, type AssistantReply, type ChatTurn } from "./types";
 
-export const ASK_ENDPOINT = "/api/ask";
+export { ASK_ENDPOINT };
 
 /** The question could not be answered because of the network or the server. */
 export class AssistantUnavailableError extends Error {
   constructor(message = "The assistant is not available") {
     super(message);
     this.name = "AssistantUnavailableError";
+  }
+}
+
+/** The visitor has asked many questions in a short time. */
+export class AssistantLimitedError extends Error {
+  constructor() {
+    super("Too many questions");
+    this.name = "AssistantLimitedError";
   }
 }
 
@@ -18,7 +26,17 @@ export class SensitiveQuestionError extends Error {
   }
 }
 
-export async function askAssistant(question: string, signal?: AbortSignal): Promise<AssistantReply> {
+function isReply(value: unknown): value is AssistantReply {
+  if (typeof value !== "object" || value === null) return false;
+  const reply = value as { kind?: unknown; text?: unknown };
+  return (reply.kind === "answer" || reply.kind === "handover") && typeof reply.text === "string";
+}
+
+export async function askAssistant(
+  question: string,
+  history: readonly ChatTurn[],
+  signal?: AbortSignal,
+): Promise<AssistantReply> {
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     throw new AssistantUnavailableError("Offline");
   }
@@ -28,7 +46,7 @@ export async function askAssistant(question: string, signal?: AbortSignal): Prom
     response = await fetch(ASK_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question }),
+      body: JSON.stringify({ question, history }),
       signal,
     });
   } catch (error) {
@@ -39,7 +57,10 @@ export async function askAssistant(question: string, signal?: AbortSignal): Prom
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as AskErrorBody | null;
     if (body?.error === "sensitive") throw new SensitiveQuestionError();
+    if (body?.error === "limited") throw new AssistantLimitedError();
     throw new AssistantUnavailableError(`HTTP ${response.status}`);
   }
-  return (await response.json()) as AssistantReply;
+  const reply: unknown = await response.json().catch(() => null);
+  if (!isReply(reply)) throw new AssistantUnavailableError("Unexpected reply");
+  return reply;
 }

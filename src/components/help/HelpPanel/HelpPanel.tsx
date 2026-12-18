@@ -1,10 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 
+import { BrandMonogram } from "@/components/ui/BrandMonogram/BrandMonogram";
 import { AssistantIcon, ChatIcon, CloseIcon } from "@/components/ui/icons";
-import { brandImages } from "@/content/images";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useOfficeStatus } from "@/hooks/useOfficeStatus";
 import { media } from "@/lib/breakpoints";
@@ -57,7 +56,7 @@ export function HelpPanel() {
               {isAsk ? (
                 <AssistantIcon size={29} />
               ) : (
-                <Image className={styles.avatarMark} src={brandImages.mark.src} alt="" sizes="26px" />
+                <BrandMonogram className={styles.avatarMark} />
               )}
             </span>
             <div className={styles.whoText}>

@@ -14,8 +14,8 @@ import type { AssistantReply } from "./types";
  * service summaries, the full service list and the About page profile. It never invents an answer; anything it cannot
  * match is handed over to a person.
  *
- * To use a language model instead, replace answerFromWebsite() in the
- * /api/ask route; the UI only depends on the AssistantReply contract.
+ * This is the fallback behind the Groq model (answer.ts): it answers when no
+ * GROQ_API_KEY is set, or when every key and model fails.
  */
 
 interface Entry {

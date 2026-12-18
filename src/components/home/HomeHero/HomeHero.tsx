@@ -3,48 +3,41 @@ import { ButtonGroup } from "@/components/ui/ButtonGroup/ButtonGroup";
 import { Container } from "@/components/ui/Container/Container";
 import { Note } from "@/components/ui/Note/Note";
 import { Photo } from "@/components/ui/Photo/Photo";
-import { TextLink } from "@/components/ui/TextLink/TextLink";
-import { siteConfig } from "@/config/site";
-import { primaryCtas, verifyLicenceLabel } from "@/content/common";
+import { primaryCtas } from "@/content/common";
 import { homeContent } from "@/content/home";
-import { heroCtaMarker, routeMarker } from "@/lib/file-route/markers";
+import { heroCtaMarker } from "@/lib/hero-cta";
 
-import { ExampleFile } from "../ExampleFile/ExampleFile";
 import styles from "./HomeHero.module.css";
 
+/**
+ * Full-width photo hero. The photo says where the work happens (Dubai);
+ * a deep green gradient keeps the white text readable over it.
+ */
 export function HomeHero() {
   const { hero } = homeContent;
 
   return (
-    <section className={styles.hero} {...routeMarker.hero}>
+    <section className={styles.hero} data-surface="inverse">
+      <Photo
+        photo={hero.image.key}
+        position={hero.image.position}
+        className={styles.photo}
+        sizes="100vw"
+        preload
+      />
+      <div className={styles.scrim} aria-hidden="true" />
       <Container className={styles.inner}>
-        <div>
-          <span className={styles.label}>{hero.label}</span>
+        <div className={styles.text}>
+          <p className="eyebrow">{hero.label}</p>
           <h1 className={styles.title}>{hero.title}</h1>
           <p className={styles.lead}>{hero.lead}</p>
           <ButtonGroup {...heroCtaMarker}>
             <ButtonLink href={primaryCtas.consult.href}>{primaryCtas.consult.label}</ButtonLink>
-            <ButtonLink href={primaryCtas.quote.href} variant="secondary">
+            <ButtonLink href={primaryCtas.quote.href} variant="outlineLight">
               {primaryCtas.quote.label}
             </ButtonLink>
           </ButtonGroup>
-          <Note />
-          <div className={styles.trust}>
-            <span>{siteConfig.yearsOfExperience} years of industry experience</span>
-            <span>Dubai trade licence {siteConfig.licence.tradeLicence}</span>
-            <TextLink href={siteConfig.licence.verifyUrl}>{verifyLicenceLabel}</TextLink>
-          </div>
-        </div>
-
-        <div className={styles.visual} {...routeMarker.visual}>
-          <Photo
-            photo={hero.image.key}
-            position={hero.image.position}
-            className={styles.photo}
-            sizes="(max-width: 699px) 100vw, (max-width: 1023px) calc(100vw - 104px), 464px"
-            preload
-          />
-          <ExampleFile />
+          <Note className={styles.note} />
         </div>
       </Container>
     </section>

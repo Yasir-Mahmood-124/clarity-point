@@ -1,14 +1,14 @@
-import { buttonClassName } from "@/components/ui/Button/Button";
+import { ButtonLink } from "@/components/ui/Button/Button";
 import { Container } from "@/components/ui/Container/Container";
 import { Photo } from "@/components/ui/Photo/Photo";
-import { Station } from "@/components/ui/Station/Station";
-import { siteConfig } from "@/config/site";
-import { verifyLicenceLabel } from "@/content/common";
+import { mainNav, routes } from "@/config/routes";
 import { homeContent } from "@/content/home";
 
 import styles from "./AboutBand.module.css";
 
-/** Who we are, with the licence check. */
+const aboutLabel = mainNav.find((item) => item.href === routes.about)?.label ?? "About Us";
+
+/** Who we are, with a link to the full About page. */
 export function AboutBand() {
   const { about } = homeContent;
 
@@ -23,12 +23,12 @@ export function AboutBand() {
           pointEnd
         />
         <div className={styles.text}>
-          <Station side="end" />
+          <p className="eyebrow">{about.label}</p>
           <h2>{about.title}</h2>
-          <p>{about.text}</p>
-          <a className={buttonClassName({ variant: "secondary" })} href={siteConfig.licence.verifyUrl}>
-            {verifyLicenceLabel}
-          </a>
+          <p className={styles.body}>{about.text}</p>
+          <ButtonLink href={routes.about} variant="secondary">
+            {aboutLabel}
+          </ButtonLink>
         </div>
       </Container>
     </section>

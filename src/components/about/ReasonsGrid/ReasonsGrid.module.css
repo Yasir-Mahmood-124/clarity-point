@@ -16,7 +16,7 @@
   width: 3.25rem;
   height: 3.25rem;
   margin-bottom: 1.25rem;
-  border-radius: 1rem 1rem 1rem 0.25rem;
+  border-radius: var(--radius-card);
   background: var(--color-surface-soft);
   color: var(--color-text-accent);
 }

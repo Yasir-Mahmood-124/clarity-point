@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { FileRoute } from "@/components/file-route/FileRoute";
 import { ExampleCase } from "@/components/how/ExampleCase/ExampleCase";
 import { Journey } from "@/components/how/Journey/Journey";
 import { QuoteTable } from "@/components/how/QuoteTable/QuoteTable";
@@ -20,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function HowItWorksPage() {
   return (
-    <FileRoute variant="page">
+    <>
       <LeadHero title={content.hero.title} lead={content.hero.lead} />
       <Journey stages={content.stages} />
       <ExampleCase />
@@ -32,11 +31,10 @@ export default function HowItWorksPage() {
         <QuoteTable columns={content.quote.columns} rows={content.quote.rows} />
       </PageSection>
       <ClosingSection
-        variant="page"
         title={content.closing.title}
         text={content.closing.text}
         ctas={content.closing.ctas}
       />
-    </FileRoute>
+    </>
   );
 }

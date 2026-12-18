@@ -5,7 +5,7 @@
   z-index: var(--z-skip-link);
   background: var(--color-surface-raised);
   padding: 0.875rem 1.375rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
 }
 
 .skip:focus {

@@ -6,6 +6,7 @@ import { Suspense, useId, useRef } from "react";
 import { AlertIcon } from "@/components/ui/icons";
 import { routes } from "@/config/routes";
 import { contactContent } from "@/content/contact";
+import { HONEYPOT_FIELD } from "@/lib/enquiry/result";
 import { MAX_LENGTH, isEmail } from "@/lib/enquiry/schema";
 import { cx } from "@/lib/cx";
 
@@ -59,6 +60,13 @@ export function EnquiryDesk() {
             submit();
           }}
         >
+          {/* Spam trap: hidden from people and assistive technology; bots fill it in */}
+          <div className={styles.honeypot} aria-hidden="true">
+            <label>
+              Website
+              <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+            </label>
+          </div>
           <FormStep state="done">
             <fieldset className={styles.fieldset}>
               <legend className={stepTitleClass}>{copy.modeLegend}</legend>

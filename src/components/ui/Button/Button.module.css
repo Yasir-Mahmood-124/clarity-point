@@ -1,4 +1,4 @@
-/* Buttons are fully round, like the letters of the logo */
+/* Buttons: near-square, with an uppercase-free, quietly confident label */
 .button {
   display: inline-flex;
   align-items: center;
@@ -6,8 +6,9 @@
   min-height: 3.5rem;
   padding: 0.75rem 1.75rem;
   border: 0;
-  border-radius: var(--radius-pill);
-  font: var(--weight-semibold) 1.0625rem / 1.25 var(--font-body);
+  border-radius: var(--radius-control);
+  font: var(--weight-semibold) 1rem / 1.25 var(--font-body);
+  letter-spacing: 0.01em;
   text-decoration: none;
   text-align: center;
   cursor: pointer;
@@ -21,7 +22,7 @@
 }
 
 .button:focus-visible {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
 }
 
 .button[aria-disabled="true"] {
@@ -38,9 +39,11 @@
   color: var(--color-on-accent);
 }
 
+/* Outlined: a fine border in the heading colour */
 .secondary {
-  background: var(--color-surface-soft);
-  color: var(--color-text);
+  background: transparent;
+  color: var(--color-heading);
+  box-shadow: inset 0 0 0 1.5px currentColor;
 }
 
 .secondary:hover {
@@ -51,7 +54,8 @@
 /* Secondary button placed on a tinted panel */
 .secondaryOnTint {
   background: var(--color-surface-raised);
-  color: var(--color-text);
+  color: var(--color-heading);
+  box-shadow: inset 0 0 0 1.5px currentColor;
 }
 
 .secondaryOnTint:hover {
@@ -59,7 +63,7 @@
   color: var(--color-on-fill-strong);
 }
 
-/* Light button placed on a navy band */
+/* Light button placed on a deep green band or a dark photo */
 .light {
   background: var(--color-inverse-control);
   color: var(--color-on-inverse-control);
@@ -68,6 +72,19 @@
 .light:hover {
   background: var(--color-inverse-control-hover);
   color: var(--color-on-inverse-control);
+}
+
+/* Outlined button on a deep green band or a dark photo */
+.outlineLight {
+  background: transparent;
+  color: var(--color-on-inverse);
+  box-shadow: inset 0 0 0 1.5px var(--color-inverse-ring);
+}
+
+.outlineLight:hover {
+  background: var(--color-inverse-control);
+  color: var(--color-on-inverse-control);
+  box-shadow: none;
 }
 
 .compact {

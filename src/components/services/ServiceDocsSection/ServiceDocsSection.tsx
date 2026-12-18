@@ -1,6 +1,5 @@
 import { BigText } from "@/components/page/BigText/BigText";
 import { Container } from "@/components/ui/Container/Container";
-import { Station } from "@/components/ui/Station/Station";
 import type { ServiceDocs } from "@/content/services";
 
 import { DocumentChecklist } from "../DocumentChecklist/DocumentChecklist";
@@ -13,7 +12,6 @@ export function ServiceDocsSection({ docs }: { docs: ServiceDocs }) {
     <section className={styles.section}>
       <Container className={styles.inner}>
         <div className={styles.side}>
-          <Station alignToHeading />
           <h2>{docs.title}</h2>
           {docs.kind === "checklist" && docs.intro && <p className={styles.intro}>{docs.intro}</p>}
           {docs.kind === "checklist" && docs.note && <p className={styles.soft}>{docs.note}</p>}

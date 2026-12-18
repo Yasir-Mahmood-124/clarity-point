@@ -9,7 +9,6 @@ export const primaryCtas = {
   quote: { label: "Get a written quote", href: contactHref("quote") },
 } satisfies Record<string, CtaLink>;
 
-export const verifyLicenceLabel = "Verify our Dubai licence";
 
 /** The closing section used on the home page and every service page. */
 export const waitingInUae = {

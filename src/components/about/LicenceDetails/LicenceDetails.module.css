@@ -13,7 +13,7 @@
 }
 
 .list dd {
-  font: var(--weight-semibold) 1.3125rem / 1.5 var(--font-heading);
+  font: var(--weight-medium) 1.3125rem / 1.5 var(--font-heading);
   letter-spacing: -0.008em;
   font-variant-numeric: tabular-nums;
 }

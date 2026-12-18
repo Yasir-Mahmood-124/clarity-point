@@ -41,7 +41,7 @@
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface-soft);
   color: var(--color-text);
   font: var(--weight-semibold) 1rem / 1.2 var(--font-body);
@@ -58,7 +58,7 @@
 }
 
 .action:focus-visible {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
 }
 
 .actionWhatsApp {

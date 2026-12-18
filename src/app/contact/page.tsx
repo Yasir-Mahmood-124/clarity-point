@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ContactPicker } from "@/components/contact/ContactPicker/ContactPicker";
 import { EnquiryDesk } from "@/components/contact/EnquiryDesk/EnquiryDesk";
-import { OfficeMap } from "@/components/contact/OfficeMap/OfficeMap";
+import { OfficeDetails } from "@/components/contact/OfficeDetails/OfficeDetails";
 import { PageHero } from "@/components/page/PageHero/PageHero";
 import { Container } from "@/components/ui/Container/Container";
 import { ENQUIRY_ANCHOR, routes } from "@/config/routes";
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero title={content.hero.title} lead={content.hero.lead} image={content.hero.image} withStation={false} compact />
+      <PageHero title={content.hero.title} lead={content.hero.lead} image={content.hero.image} compact />
       <ContactPicker />
 
       <section className={styles.enquiry} id={ENQUIRY_ANCHOR}>
@@ -31,7 +31,7 @@ export default function ContactPage() {
 
       <section className={styles.office}>
         <Container className={styles.officeInner}>
-          <OfficeMap />
+          <OfficeDetails />
         </Container>
       </section>
     </>

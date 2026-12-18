@@ -2,7 +2,6 @@ import { ArrowLink } from "@/components/ui/ArrowLink/ArrowLink";
 import { ButtonLink } from "@/components/ui/Button/Button";
 import { Container } from "@/components/ui/Container/Container";
 import { Photo } from "@/components/ui/Photo/Photo";
-import { Station } from "@/components/ui/Station/Station";
 import { routes } from "@/config/routes";
 import { homeContent } from "@/content/home";
 import { services } from "@/content/services";
@@ -17,8 +16,8 @@ export function ServiceGrid() {
   return (
     <section className={styles.section}>
       <Container className={styles.inner}>
-        <Station alignToHeading />
-        <h2>{homeContent.services.title}</h2>
+        <p className="eyebrow">{homeContent.services.label}</p>
+        <h2 className={styles.heading}>{homeContent.services.title}</h2>
         <div className={styles.grid}>
           {services.map((service) => (
             <article key={service.id} className={styles.card}>

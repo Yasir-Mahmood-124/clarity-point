@@ -1,13 +1,12 @@
 .band {
   position: relative;
-  margin-inline: 1.5rem;
-  background: var(--color-surface-inverse);
+  background: var(--gradient-brand);
   color: var(--color-on-inverse);
   border-radius: var(--radius-band);
 }
 
 .inner {
-  padding-block: 6.5rem 7rem;
+  padding-block: var(--section-gap);
 }
 
 .list {
@@ -17,17 +16,9 @@
   margin-top: 3.75rem;
 }
 
-.step:nth-child(2) {
-  margin-top: 4.5rem;
-}
-
-.step:nth-child(3) {
-  margin-top: 9rem;
-}
-
 .title {
-  font-size: 1.5625rem;
-  margin: 1.625rem 0 0.625rem;
+  font-size: 1.5rem;
+  margin: 1.5rem 0 0.625rem;
 }
 
 .text {
@@ -35,9 +26,7 @@
 }
 
 .cta {
-  position: absolute;
-  bottom: 7rem;
-  inset-inline-start: 0;
+  margin-top: 3rem;
 }
 
 .cta:hover {
@@ -45,11 +34,6 @@
 }
 
 @media (max-width: 1023px) {
-  .band {
-    margin-inline: 0;
-    border-radius: var(--radius-band-tablet);
-  }
-
   .inner {
     padding-block: 4rem;
   }
@@ -65,9 +49,13 @@
     margin-top: 0;
   }
 
+  .step:nth-child(n) {
+    padding-inline-start: 4rem;
+  }
+
   .node {
     position: absolute;
-    inset-inline-start: -3.5rem;
+    inset-inline-start: 0;
     top: -0.3125rem;
   }
 
@@ -76,7 +64,6 @@
   }
 
   .cta {
-    position: static;
     margin-top: 2rem;
   }
 }
@@ -86,8 +73,11 @@
     padding-block: 4.25rem 3.75rem;
   }
 
+  .step:nth-child(n) {
+    padding-inline-start: 3.25rem;
+  }
+
   .node {
-    inset-inline-start: -2.625rem;
     top: -2px;
   }
 

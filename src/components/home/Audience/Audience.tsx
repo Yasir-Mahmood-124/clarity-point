@@ -1,6 +1,5 @@
 import { Container } from "@/components/ui/Container/Container";
 import { Photo } from "@/components/ui/Photo/Photo";
-import { Station } from "@/components/ui/Station/Station";
 import { homeContent } from "@/content/home";
 
 import styles from "./Audience.module.css";
@@ -13,7 +12,7 @@ export function Audience() {
     <section className={styles.section}>
       <Container className={styles.inner}>
         <div className={styles.text}>
-          <Station />
+          <p className="eyebrow">{audience.label}</p>
           <h2>{audience.title}</h2>
           <ul className={styles.list}>
             {audience.items.map((item) => (

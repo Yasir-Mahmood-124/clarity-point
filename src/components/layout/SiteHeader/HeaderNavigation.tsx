@@ -52,7 +52,7 @@ export function HeaderNavigation({ logo }: HeaderNavigationProps) {
           ))}
         </nav>
         <ThemeSwitcher variant="compact" className={styles.theme} />
-        <ButtonLink href={primaryCtas.quote.href} variant="secondary" size="compact" className={styles.quote}>
+        <ButtonLink href={primaryCtas.quote.href} size="compact" className={styles.quote}>
           {primaryCtas.quote.label}
         </ButtonLink>
         <button

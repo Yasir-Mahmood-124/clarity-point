@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
-import { FileRoute } from "@/components/file-route/FileRoute";
 import { AboutBand } from "@/components/home/AboutBand/AboutBand";
 import { Audience } from "@/components/home/Audience/Audience";
 import { HomeHero } from "@/components/home/HomeHero/HomeHero";
+import { KeyFacts } from "@/components/home/KeyFacts/KeyFacts";
 import { Promises } from "@/components/home/Promises/Promises";
 import { ServiceGrid } from "@/components/home/ServiceGrid/ServiceGrid";
 import { Steps } from "@/components/home/Steps/Steps";
@@ -23,11 +23,12 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <FileRoute variant="home">
+    <>
       <HomeHero />
+      <KeyFacts />
       <Promises />
       <ServiceGrid />
-      <PageSection title={partnersContent.title}>
+      <PageSection title={partnersContent.title} spacedTop>
         <PartnersList />
       </PageSection>
       <Audience />
@@ -35,6 +36,6 @@ export default function HomePage() {
       <AboutBand />
       <FaqSection id="faqs" title={homeContent.faqTitle} items={generalFaqs} />
       <ClosingSection />
-    </FileRoute>
+    </>
   );
 }

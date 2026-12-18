@@ -50,82 +50,103 @@
    */
   color-scheme: only light;
 
-  /* Palette */
-  --palette-ink: #071d3d;
-  --palette-blue: #005fdb;
-  --palette-blue-deep: #0048a8;
-  --palette-sky: #7db8ff;
-  --palette-brand-light: #bfd5f2;
+  /* Palette: the client's deep green and gold (logo and business cards),
+     with sea green as the action colour. Neutrals carry a faint green. */
+  --palette-green-950: #0a1f19;
+  --palette-green-900: #0e2a22;
+  --palette-green-800: #143a2f;
+  --palette-green-700: #1d4a3d;
+  --palette-teal: #0b7268;
+  --palette-teal-deep: #085a52;
+  --palette-teal-bright: #129a8b;
+  --palette-teal-light: #5fc8b9;
+  --palette-gold: #c9a44c;
+  --palette-gold-light: #e2c887;
+  --palette-ink: #14201b;
+  --palette-charcoal: #2e3331;
   --palette-white: #ffffff;
   --palette-black: #000000;
 
-  /* Brand accent used on navy surfaces in both themes */
-  --color-sky: var(--palette-sky);
+  /* The logo: deep green on light pages, gold on dark ones */
+  --color-logo: var(--palette-green-900);
+  --color-logo-on-inverse: var(--palette-gold-light);
 
-  /* Accent: buttons, filled points, the file line */
-  --color-accent: var(--palette-blue);
-  --color-accent-hover: var(--palette-blue-deep);
+  /* Accent used on deep green surfaces in both themes: gold, from the logo */
+  --color-sky: var(--palette-gold-light);
+  /* Thin decorative rules (eyebrow lines, dividers): gold */
+  --color-rule-accent: var(--palette-gold);
+
+  /* Disclaimer bar: neutral charcoal, so it never reads as a green band */
+  --color-notice-surface: color-mix(in srgb, var(--palette-charcoal) 95%, transparent);
+  --color-notice-rule: transparent;
+  --color-on-notice: var(--palette-white);
+  --color-on-notice-muted: #d5dad8;
+
+  /* Accent: buttons, filled points */
+  --color-accent: var(--palette-teal);
+  --color-accent-hover: var(--palette-teal-deep);
   --color-on-accent: var(--palette-white);
-  --color-text-accent: var(--palette-blue);
-  --color-focus: var(--palette-blue);
+  --color-text-accent: var(--palette-teal);
+  --color-focus: var(--palette-teal);
 
   /* Strong fill: selected chips and dark hover states */
-  --color-fill-strong: var(--palette-ink);
+  --color-fill-strong: var(--palette-green-900);
   --color-on-fill-strong: var(--palette-white);
 
   /* Links */
-  --color-link: #0058cc;
-  --color-link-hover: #003e94;
+  --color-link: var(--palette-teal);
+  --color-link-hover: var(--palette-teal-deep);
 
-  /* Text */
+  /* Text: headings use the brand green, body text a green-black */
+  --color-heading: var(--palette-green-900);
   --color-text: var(--palette-ink);
-  --color-text-muted: #4a5a70;
-  --color-text-legal: #3d4d64;
-  --color-text-placeholder: #56677f;
-  --color-text-disabled: #5c6e87;
-  --color-text-inactive: #93a3b8;
+  --color-text-muted: #4f5d57;
+  --color-text-legal: #47544e;
+  --color-text-placeholder: #5c6964;
+  --color-text-disabled: #66736e;
+  --color-text-inactive: #9aa7a1;
 
   /* Surfaces: page, raised (cards and controls on tinted panels), tints */
   --color-surface: var(--palette-white);
   --color-surface-raised: var(--palette-white);
-  --color-surface-tint: #f2f6fb;
-  --color-surface-soft: #e6effb;
-  --color-surface-photo: #dfe8f3;
-  --color-surface-hover: #e3ebf5;
-  --color-surface-info: #e2ecfa;
-  --color-surface-skeleton: #e3eaf3;
-  --color-surface-inverse: var(--palette-ink);
+  --color-surface-tint: #f3f6f4;
+  --color-surface-soft: #e8efec;
+  --color-surface-photo: #dfe7e3;
+  --color-surface-hover: #e2eae6;
+  --color-surface-info: #e4efec;
+  --color-surface-skeleton: #e4ebe8;
+  --color-surface-inverse: var(--palette-green-900);
 
   /* Lines and borders */
-  --color-line: #dce4ee;
-  --color-line-sheet: #d8e2ee;
-  --color-line-track: #d3ddea;
-  --color-line-route: #c6d2e1;
-  --color-line-form: #cbd8e8;
-  --color-line-points: #c9dbf3;
-  --color-border-station: #8fa3bc;
-  --color-border-control: #7c91ac;
-  --color-border-field: #8294ad;
-  --color-border-field-strong: #8094ae;
-  --color-border-option-hover: #8fb7ee;
+  --color-line: #dfe5e2;
+  --color-line-sheet: #d9e1dd;
+  --color-line-track: #d2dbd7;
+  --color-line-route: #c5d0cb;
+  --color-line-form: #cad5d0;
+  --color-line-points: #c4dcd6;
+  --color-border-station: #8b9c95;
+  --color-border-control: #7b8d86;
+  --color-border-field: #82938c;
+  --color-border-field-strong: #7f918a;
+  --color-border-option-hover: #7fbfb5;
 
   /* Focus halos */
-  --color-focus-halo: #cfe1fa;
-  --color-focus-halo-soft: #d5e5fb;
+  --color-focus-halo: #cfe6e1;
+  --color-focus-halo-soft: #d7ebe6;
 
-  /* On navy (inverse) surfaces */
+  /* On deep green (inverse) surfaces */
   --color-on-inverse: var(--palette-white);
-  --color-on-inverse-body: #c9d7ea;
-  --color-on-inverse-muted: #b9c9df;
-  --color-on-inverse-subtle: #b4c4da;
-  --color-on-inverse-lead: #dce6f3;
-  --color-inverse-track: #3d5a85;
-  --color-inverse-node: #5f7ca3;
-  /* Light controls placed on navy: the light button, the selected panel tab */
+  --color-on-inverse-body: #c8d6d0;
+  --color-on-inverse-muted: #b7c9c1;
+  --color-on-inverse-subtle: #afc2ba;
+  --color-on-inverse-lead: #dce7e2;
+  --color-inverse-track: #2f5a4d;
+  --color-inverse-node: #4f7a6c;
+  /* Light controls placed on deep green: the light button, the selected panel tab */
   --color-inverse-control: var(--palette-white);
-  --color-inverse-control-hover: #e6effb;
-  --color-on-inverse-control: var(--palette-ink);
-  --color-on-sky: var(--palette-ink);
+  --color-inverse-control-hover: #e8efec;
+  --color-on-inverse-control: var(--palette-green-900);
+  --color-on-sky: var(--palette-green-900);
 
   /* Feedback: errors */
   --color-danger: #b3261e;
@@ -146,22 +167,36 @@
   --color-status-away: #ffc65c;
 
   /* Illustrations */
-  --color-illustration-soft: var(--palette-brand-light);
-
-  /* Office map illustration */
-  --color-map-ground: #edf2f9;
-  --color-map-block: #e0e8f3;
-  --color-map-street: var(--palette-white);
-  --color-map-road: #f6d9a0;
-  --color-map-label: #50627b;
+  --color-illustration-soft: #c4dcd6;
 
   /* Scrollbars */
-  --color-scrollbar: #b4c2d4;
-  --color-scrollbar-hover: #6f84a0;
-  --color-scrollbar-panel: #c9d5e3;
+  --color-scrollbar: #b5c3bd;
+  --color-scrollbar-hover: #71857d;
+  --color-scrollbar-panel: #cad6d1;
 
   /* Shadows are tinted with this colour */
-  --color-shadow: var(--palette-ink);
+  --color-shadow: var(--palette-green-950);
+
+  /* Brand gradient (Dubai South style): deep green into sea green */
+  --gradient-brand: linear-gradient(
+    120deg,
+    var(--palette-green-900) 0%,
+    var(--palette-green-800) 45%,
+    var(--palette-teal-deep) 100%
+  );
+  /* Darkens photos under white hero text, strongest at the text side */
+  --gradient-photo-scrim: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--palette-green-950) 88%, transparent) 0%,
+    color-mix(in srgb, var(--palette-green-950) 62%, transparent) 50%,
+    color-mix(in srgb, var(--palette-green-950) 20%, transparent) 100%
+  );
+  --gradient-photo-scrim-bottom: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--palette-green-950) 90%, transparent) 0%,
+    color-mix(in srgb, var(--palette-green-950) 55%, transparent) 60%,
+    color-mix(in srgb, var(--palette-green-950) 35%, transparent) 100%
+  );
 
   /* --------------------------------------------------- derived translucents */
   --color-header-rule: color-mix(in srgb, var(--color-text) 7%, transparent);
@@ -199,9 +234,12 @@
   --shadow-zoom: 0 0.5rem 1.5rem -0.5rem color-mix(in srgb, var(--color-shadow) 28%, transparent);
 
   /* ------------------------------------------------------------ typography */
-  --font-heading: var(--font-jakarta), var(--font-plex-arabic), system-ui, sans-serif;
-  --font-body: var(--font-figtree), var(--font-plex-arabic), system-ui, sans-serif;
+  /* Jost: a calm geometric face close to the logo lettering. Inter: body. */
+  --font-heading: var(--font-jost), var(--font-plex-arabic), system-ui, sans-serif;
+  --font-body: var(--font-inter), var(--font-plex-arabic), system-ui, sans-serif;
   --font-arabic: var(--font-plex-arabic), var(--font-heading);
+  --font-logo: var(--font-jost), system-ui, sans-serif;
+  --font-logo-arabic: var(--font-reem-kufi), var(--font-plex-arabic), sans-serif;
 
   --weight-regular: 400;
   --weight-medium: 500;
@@ -212,26 +250,28 @@
   --text-body-mobile: 1.09375rem;
   --leading-body: 1.6;
 
-  --text-display: 3.625rem; /* hero h1, closing h2 */
-  --text-page-title: 3.375rem; /* inner page h1 */
-  --text-h2: 2.75rem;
-  --text-h2-mobile: 2rem;
+  --text-display: 4rem; /* hero h1, closing h2 */
+  --text-page-title: 3.5rem; /* inner page h1 */
+  --text-h2: 2.875rem;
+  --text-h2-mobile: 2.125rem;
   --text-h3: 1.375rem;
+  /* Small uppercase labels above headings ("eyebrows") */
+  --text-eyebrow: 0.8125rem;
+  --tracking-eyebrow: 0.16em;
   --text-note: 1rem;
 
-  --tracking-heading: -0.02em;
-  --tracking-display: -0.028em;
-  --tracking-h3: -0.012em;
-  --word-spacing-heading: 0.05em;
+  --tracking-heading: -0.01em;
+  --tracking-display: -0.015em;
+  --tracking-h3: -0.005em;
+  --word-spacing-heading: 0;
 
   /* --------------------------------------------------------------- spacing */
   --container-max: 75rem;
   --gutter-desktop: 6rem;
   --gutter-inverse: 4.5rem;
-  /* asymmetric gutters leave room for the file line on the start side */
-  --gutter-tablet-start: 4rem;
+  --gutter-tablet-start: 2.5rem;
   --gutter-tablet-end: 2.5rem;
-  --gutter-mobile-start: 2.75rem;
+  --gutter-mobile-start: 1.25rem;
   --gutter-mobile-end: 1.25rem;
   --gutter-chrome-tablet: 2.5rem;
   --gutter-chrome-mobile: 1.25rem;
@@ -251,17 +291,21 @@
   /* ---------------------------------------------------------------- radius */
   --radius-pill: 62.4375rem;
   --radius-round: 50%;
-  --radius-focus: 0.5rem;
-  --radius-field: 1.125rem;
-  /* photos carry the logo pin's outline: three round corners and one point */
-  --radius-pin-xl: 2.75rem 2.75rem 2.75rem 0.375rem;
-  --radius-pin-lg: 2.25rem 2.25rem 2.25rem 0.375rem;
-  --radius-pin-lg-alt: 2.25rem 2.25rem 0.375rem 2.25rem;
-  --radius-pin-md: 1.875rem 1.875rem 1.875rem 0.375rem;
-  --radius-pin-md-alt: 1.875rem 1.875rem 0.375rem 1.875rem;
-  --radius-pin-sm: 1.75rem 1.75rem 1.75rem 0.375rem;
-  --radius-band: 2.75rem;
-  --radius-band-tablet: 2rem;
+  --radius-focus: 0.25rem;
+  /* Buttons, fields, chips: near-square, as on corporate and government sites */
+  --radius-control: 0.1875rem;
+  --radius-field: 0.1875rem;
+  /* Photos and cards: crisp corners with only a hint of rounding */
+  --radius-pin-xl: 0.25rem;
+  --radius-pin-lg: 0.25rem;
+  --radius-pin-lg-alt: 0.25rem;
+  --radius-pin-md: 0.25rem;
+  --radius-pin-md-alt: 0.25rem;
+  --radius-pin-sm: 0.25rem;
+  --radius-card: 0.25rem;
+  /* Full-width bands run edge to edge, square */
+  --radius-band: 0;
+  --radius-band-tablet: 0;
 
   /* ---------------------------------------------------------------- motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -276,6 +320,8 @@
   --z-bottom-bar: 15;
   --z-dock: 15;
   --z-header: 20;
+  /* above the help dock and mobile bar, below the help panel */
+  --z-notice: 25;
   --z-scrim: 29;
   --z-panel: 30;
   --z-skip-link: 40;
@@ -284,62 +330,68 @@
 /*
  * Dark theme, applied when <html data-theme="dark"> (see lib/theme.ts: the
  * visitor picks Light, Dark or System; Light is the default). Only semantic
- * colour tokens change; everything else is shared. Built on the brand navy
+ * colour tokens change; everything else is shared. Built on the brand green
  * rather than black: the page is the deepest layer, tinted panels and raised
  * cards step lighter, accents lighten for contrast (all body text meets WCAG
- * AA), and navy bands become a richer brand navy so they stand apart.
+ * AA), and deep green bands stay a richer brand green so they stand apart.
  */
 :root[data-theme="dark"] {
+  --color-notice-surface: color-mix(in srgb, #3a403e 96%, transparent);
+  --color-notice-rule: color-mix(in srgb, var(--palette-white) 14%, transparent);
+
   /* "only" opts out of browsers' automatic darkening, as in the light theme */
   color-scheme: only dark;
 
-  --color-accent: #1f6fe5;
-  --color-accent-hover: #3b82f0;
-  --color-text-accent: #7ab4ff;
-  --color-focus: #7ab4ff;
+  --color-accent: #0f8478;
+  --color-accent-hover: #129a8b;
+  --color-text-accent: #5fc8b9;
+  --color-focus: #5fc8b9;
+  --color-rule-accent: #d4b56a;
+  --color-logo: #e2c887;
 
-  --color-fill-strong: #e8eef7;
-  --color-on-fill-strong: #0b1322;
+  --color-fill-strong: #e7eeeb;
+  --color-on-fill-strong: #0c1512;
 
-  --color-link: #7ab4ff;
-  --color-link-hover: #a9cdff;
+  --color-link: #5fc8b9;
+  --color-link-hover: #93dccf;
 
-  --color-text: #e8eef7;
-  --color-text-muted: #a7b5c9;
-  --color-text-legal: #b6c2d3;
-  --color-text-placeholder: #8595ac;
-  --color-text-disabled: #7d8da4;
-  --color-text-inactive: #5f6f87;
+  --color-heading: #eef3f1;
+  --color-text: #e7eeeb;
+  --color-text-muted: #a5b5ae;
+  --color-text-legal: #b4c2bc;
+  --color-text-placeholder: #84958e;
+  --color-text-disabled: #7c8c85;
+  --color-text-inactive: #5d6d66;
 
-  --color-surface: #0b1322;
-  --color-surface-raised: #17233a;
-  --color-surface-tint: #111b2e;
-  --color-surface-soft: #1c2a43;
-  --color-surface-photo: #18243a;
-  --color-surface-hover: #23324d;
-  --color-surface-info: #172a47;
-  --color-surface-skeleton: #1d2a41;
-  --color-surface-inverse: #12264a;
+  --color-surface: #0c1512;
+  --color-surface-raised: #16231e;
+  --color-surface-tint: #111c18;
+  --color-surface-soft: #1b2a24;
+  --color-surface-photo: #17241f;
+  --color-surface-hover: #22332c;
+  --color-surface-info: #15302a;
+  --color-surface-skeleton: #1c2a25;
+  --color-surface-inverse: #0f2c24;
 
-  --color-line: #24324a;
-  --color-line-sheet: #27364f;
-  --color-line-track: #2d3d58;
-  --color-line-route: #31425e;
-  --color-line-form: #2b3b56;
-  --color-line-points: #2c4570;
-  --color-border-station: #5d6f8a;
-  --color-border-control: #6b7e9a;
-  --color-border-field: #5f7290;
-  --color-border-field-strong: #6b7e9b;
-  --color-border-option-hover: #4f86d6;
+  --color-line: #24332d;
+  --color-line-sheet: #273731;
+  --color-line-track: #2d3e37;
+  --color-line-route: #32443d;
+  --color-line-form: #2c3d36;
+  --color-line-points: #24524a;
+  --color-border-station: #5f7169;
+  --color-border-control: #6d8077;
+  --color-border-field: #617469;
+  --color-border-field-strong: #6d8178;
+  --color-border-option-hover: #3e9e91;
 
-  --color-focus-halo: #1d3a66;
-  --color-focus-halo-soft: #1a3459;
+  --color-focus-halo: #17443d;
+  --color-focus-halo-soft: #163c36;
 
-  --color-inverse-track: #3f5f8f;
-  --color-inverse-node: #6582ab;
-  --color-inverse-control: #e8eef7;
-  --color-inverse-control-hover: #cddbef;
+  --color-inverse-track: #3a6658;
+  --color-inverse-node: #5b8677;
+  --color-inverse-control: #e7eeeb;
+  --color-inverse-control-hover: #cfdcd7;
 
   --color-danger: #ff8f86;
   --color-danger-text: #ffaaa2;
@@ -352,17 +404,11 @@
   --color-whatsapp-surface: #12352a;
   --color-whatsapp-ink: #bfe8d0;
 
-  --color-illustration-soft: #2e4b78;
+  --color-illustration-soft: #24524a;
 
-  --color-map-ground: #121d30;
-  --color-map-block: #1a283e;
-  --color-map-street: #22324b;
-  --color-map-road: #6a5a34;
-  --color-map-label: #9cabc1;
-
-  --color-scrollbar: #3a4a64;
-  --color-scrollbar-hover: #586c8b;
-  --color-scrollbar-panel: #33445f;
+  --color-scrollbar: #3a4b44;
+  --color-scrollbar-hover: #5a6f66;
+  --color-scrollbar-panel: #33453d;
 
   --color-shadow: var(--palette-black);
 

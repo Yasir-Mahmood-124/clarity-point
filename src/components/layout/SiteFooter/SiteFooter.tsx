@@ -1,13 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { WhatsAppTrigger } from "@/components/help/WhatsAppTrigger";
+import { BrandLogo } from "@/components/ui/BrandLogo/BrandLogo";
 import { Container } from "@/components/ui/Container/Container";
 import { routes, legalNav } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import { additionalServices, categoryHref } from "@/content/catalogue";
-import { verifyLicenceLabel } from "@/content/common";
-import { brandImages } from "@/content/images";
 import { services } from "@/content/services";
 
 import styles from "./SiteFooter.module.css";
@@ -32,7 +30,7 @@ const columns = [
 ];
 
 export function SiteFooter() {
-  const { contact, licence, legalName } = siteConfig;
+  const { contact, licence, legalName, legalNameArabic } = siteConfig;
 
   return (
     <footer className={styles.footer} data-surface="inverse">
@@ -58,7 +56,7 @@ export function SiteFooter() {
 
         <div className={styles.columns}>
           <div>
-            <Image className={styles.logo} src={brandImages.logoOnDark.src} alt={siteConfig.name} sizes="180px" />
+            <BrandLogo variant="full" onInverse className={styles.logo} />
             <p className={styles.tagline}>{siteConfig.tagline}</p>
             <p className={styles.about}>{siteConfig.description}</p>
             <div className={styles.social}>
@@ -85,17 +83,25 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className={styles.legal}>
-          <span>
-            {legalName} · Trade Licence {licence.tradeLicence} · DUL {licence.dul}
-            <i className={styles.separator}> · </i>
-            <a href={licence.verifyUrl}>{verifyLicenceLabel}</a>
-          </span>
-          <span>
-            © {siteConfig.copyrightYear} {legalName} All rights reserved.
-          </span>
-        </div>
       </Container>
+
+      {/* Registration details sit here, not up front, at the client's request */}
+      <div className={styles.legal}>
+        <Container variant="chrome" className={styles.legalInner}>
+          <p className={styles.copyright}>
+            © {siteConfig.copyrightYear} {legalName} All rights reserved.
+          </p>
+          <p className={styles.registration}>
+            <span>Trade Licence {licence.tradeLicence}</span>
+            <span>DUL {licence.dul}</span>
+          </p>
+          <p>
+            <bdi className={styles.arabicName} lang="ar" dir="rtl">
+              {legalNameArabic}
+            </bdi>
+          </p>
+        </Container>
+      </div>
     </footer>
   );
 }

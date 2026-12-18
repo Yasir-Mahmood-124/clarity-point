@@ -1,5 +1,4 @@
 import { cx } from "@/lib/cx";
-import { routeMarker } from "@/lib/file-route/markers";
 
 import styles from "./StepNode.module.css";
 
@@ -10,10 +9,10 @@ interface StepNodeProps {
   className?: string;
 }
 
-/** A numbered point on the file line. The FileRoute component activates it. */
+/** A numbered step marker. */
 export function StepNode({ number, tone, className }: StepNodeProps) {
   return (
-    <span className={cx(styles.node, styles[tone], className)} {...routeMarker.node} aria-hidden="true">
+    <span className={cx(styles.node, styles[tone], className)} aria-hidden="true">
       {number}
     </span>
   );

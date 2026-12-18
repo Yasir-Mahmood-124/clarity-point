@@ -1,90 +1,126 @@
+/*
+ * The closing call to action is a contained panel inside the page width,
+ * with page space below it, so it never runs into the (also green) footer.
+ */
 .section {
+  padding-bottom: var(--section-gap);
+}
+
+.panel {
   position: relative;
-}
-
-.inner {
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 14.75rem;
-  gap: 7.5rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2.5rem 5rem;
   align-items: center;
-  padding-block: 1.5rem 9rem;
+  padding: 4.5rem 5rem;
+  border-radius: var(--radius-card);
+  background: var(--gradient-brand);
+  color: var(--color-on-inverse);
 }
 
-.page .inner {
-  padding-top: 8rem;
+/* Thin gold rule along the start edge, as on the client's business cards */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  background: var(--color-rule-accent);
+}
+
+.rule {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-bottom: 1.75rem;
+  background: var(--color-rule-accent);
 }
 
 .title {
-  font-size: var(--text-display);
-  line-height: 1.1;
-  letter-spacing: var(--tracking-display);
-  max-width: 12em;
+  font-size: var(--text-h2);
+  line-height: 1.12;
+  max-width: 16em;
 }
 
 .text {
-  font-size: 1.25rem;
-  color: var(--color-text-muted);
-  margin: 1.25rem 0 2rem;
+  font-size: 1.125rem;
+  color: var(--color-on-inverse-lead);
+  margin-top: 1.125rem;
+  max-width: 36em;
 }
 
-.spaced {
-  margin-top: 2rem;
+.actions {
+  width: 21rem;
 }
 
-.mark {
-  position: relative;
-  width: 13.25rem;
+/* Stacked buttons of one width read as a deliberate pair */
+.actions .buttons {
+  flex-direction: column;
+  flex-wrap: nowrap;
 }
 
-.markImage {
-  display: block;
+.actions .buttons > :is(a, button) {
   width: 100%;
-  height: auto;
-  aspect-ratio: 640 / 696;
+  justify-content: center;
 }
 
-/* The centre of the pin's ring, where the file line ends */
-.end {
-  position: absolute;
-  left: 52.2%;
-  top: 46.3%;
-  width: 1px;
-  height: 1px;
+.section .note {
+  margin-top: 1.125rem;
+  font-size: 0.875rem;
+  color: var(--color-on-inverse-muted);
+}
+
+@media (max-width: 1239px) {
+  .panel {
+    gap: 2.5rem 3.5rem;
+    padding: 4rem 3.5rem;
+  }
 }
 
 @media (max-width: 1023px) {
-  .inner {
+  .section {
+    padding-bottom: var(--section-gap-tablet);
+  }
+
+  .panel {
     grid-template-columns: 1fr;
-    gap: 2rem;
-    padding-block: 3.5rem 5rem;
+    padding: 3.5rem 3rem;
   }
 
-  .page .inner {
-    padding-top: 6rem;
+  .actions {
+    width: auto;
   }
 
-  .mark {
-    grid-row: 1;
-    width: 7.75rem;
+  .actions .buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .actions .buttons > :is(a, button) {
+    width: auto;
   }
 }
 
 @media (max-width: 699px) {
-  .inner {
-    padding-block: 4.5rem 5rem;
-    gap: 1.75rem;
+  .section {
+    padding-bottom: var(--section-gap-mobile);
+  }
+
+  .panel {
+    gap: 2rem;
+    padding: 2.75rem 1.5rem 2.5rem;
   }
 
   .title {
-    font-size: 2.375rem;
+    font-size: var(--text-h2-mobile);
   }
 
   .text {
-    font-size: 1.125rem;
-    margin: 0.875rem 0 1.625rem;
+    font-size: 1.0625rem;
   }
 
-  .mark {
-    width: 7rem;
+  .actions .buttons > :is(a, button) {
+    width: 100%;
   }
 }

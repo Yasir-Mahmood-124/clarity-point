@@ -6,7 +6,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 5.5rem;
-  padding-block: 8.5rem;
+  padding-block: var(--section-gap);
   align-items: center;
 }
 
@@ -18,7 +18,7 @@
   position: relative;
 }
 
-.text p {
+.body {
   font-size: 1.21875rem;
   line-height: 1.65;
   margin: 1.375rem 0 2rem;
@@ -35,7 +35,7 @@
   .inner {
     grid-template-columns: 1fr;
     gap: 2.5rem;
-    padding-block: 5rem;
+    padding-block: var(--section-gap-tablet);
   }
 
   .section .photo {
@@ -46,7 +46,7 @@
 
 @media (max-width: 699px) {
   .inner {
-    padding-block: 5.25rem;
+    padding-block: var(--section-gap-mobile);
     gap: 2.25rem;
   }
 
@@ -55,7 +55,7 @@
     border-radius: var(--radius-pin-md-alt);
   }
 
-  .text p {
+  .body {
     font-size: 1.125rem;
     margin: 1rem 0 1.5rem;
   }
