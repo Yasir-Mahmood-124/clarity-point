@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Inter, Jost, Reem_Kufi } from "next/font/google";
 
@@ -99,6 +100,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <MobileBar />
           <HelpPanel />
         </HelpProvider>
+        {/* Cookie-free page view counts; only reports when deployed on Vercel */}
+        <Analytics />
       </body>
     </html>
   );
